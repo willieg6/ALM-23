@@ -1,0 +1,3038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALM Sales Rep Code Lookup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================================
+           DESIGN TOKENS
+           ======================================================== */
+        :root {
+            /* Neutrals — refined gray scale */
+            --gray-50:  #fafbfc;
+            --gray-100: #f4f5f7;
+            --gray-200: #e7e9ee;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+
+            /* Brand — deep navy + warm accent */
+            --navy-900: #0a1628;
+            --navy-800: #11203a;
+            --navy-700: #1a2f52;
+            --navy-600: #2a4574;
+            --navy-100: #e8eef7;
+
+            /* Semantic */
+            --blue-600:    #2563eb;
+            --blue-100:    #dbeafe;
+            --blue-50:     #eff6ff;
+            --green-600:   #059669;
+            --green-100:   #d1fae5;
+            --green-50:    #ecfdf5;
+            --amber-600:   #d97706;
+            --amber-100:   #fef3c7;
+            --amber-50:    #fffbeb;
+            --red-600:     #dc2626;
+
+            /* Typography scale */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+            /* Shadows — soft, layered */
+            --shadow-sm: 0 1px 2px rgba(10, 22, 40, 0.04);
+            --shadow-md: 0 4px 12px rgba(10, 22, 40, 0.06), 0 1px 3px rgba(10, 22, 40, 0.04);
+            --shadow-lg: 0 12px 32px rgba(10, 22, 40, 0.08), 0 2px 8px rgba(10, 22, 40, 0.04);
+            --shadow-xl: 0 24px 64px rgba(10, 22, 40, 0.12), 0 8px 16px rgba(10, 22, 40, 0.06);
+
+            /* Radii */
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+
+            /* Transitions */
+            --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--gray-100);
+            background-image:
+                radial-gradient(circle at 20% 0%, rgba(42, 69, 116, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 100%, rgba(42, 69, 116, 0.04) 0%, transparent 50%);
+            min-height: 100vh;
+            padding: 32px 16px;
+            color: var(--gray-900);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-feature-settings: 'cv11', 'ss01';
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        /* ========================================================
+           HEADER
+           ======================================================== */
+        .header {
+            background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+            color: white;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .header-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin-bottom: 8px;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        .header p {
+            opacity: 0.7;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.1px;
+        }
+
+        .content { padding: 32px; }
+
+        /* ========================================================
+           SECTIONS
+           ======================================================== */
+        .section {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 16px;
+            border: 1px solid var(--gray-200);
+        }
+        .section h2 {
+            color: var(--navy-900);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section h2 .section-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--navy-600);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .form-row:last-child { margin-bottom: 0; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full { grid-column: 1 / -1; }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--gray-700);
+            font-size: 12px;
+            letter-spacing: 0.2px;
+        }
+
+        select, input[type="number"] {
+            padding: 11px 14px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: var(--font-sans);
+            background: white;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            color: var(--gray-900);
+            font-weight: 500;
+        }
+        select { cursor: pointer; }
+        select:hover, input:hover { border-color: var(--gray-300); }
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--navy-600);
+            box-shadow: 0 0 0 3px rgba(42, 69, 116, 0.12);
+        }
+
+        /* ========================================================
+           BADGES (used in option labels)
+           ======================================================== */
+        .badge {
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .badge-blue   { background: var(--navy-700); }
+        .badge-purple { background: #6d28d9; }
+        .badge-green  { background: var(--green-600); }
+        .badge-orange { background: var(--amber-600); }
+        .badge-teal   { background: #0d9488; }
+        .badge-red    { background: var(--red-600); }
+
+        .legend-box {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--gray-700);
+        }
+        .legend-box strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--gray-500);
+        }
+        .legend-items { display: flex; flex-wrap: wrap; gap: 6px; }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+            padding: 4px 10px;
+            border: 1px solid var(--gray-200);
+            font-size: 12px;
+            color: var(--gray-700);
+        }
+
+        /* ========================================================
+           IMPLEMENTATION ROWS (checkbox list)
+           ======================================================== */
+        .impl-grid {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+        }
+        .impl-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+        .impl-row:last-child { border-bottom: none; }
+        .impl-row:hover { background: var(--gray-50); }
+        .impl-row input[type="checkbox"] {
+            width: 16px; height: 16px;
+            accent-color: var(--navy-700);
+            cursor: pointer;
+        }
+        .impl-row label {
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-800);
+            flex: 1;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        .impl-hint {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        /* CRM row — distinguished but quieter */
+        .crm-row {
+            background: var(--amber-50);
+            border: 1px solid var(--amber-100);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .crm-row input[type="checkbox"] {
+            width: 16px; height: 16px;
+            accent-color: var(--amber-600);
+        }
+        .crm-row label {
+            margin: 0;
+            font-size: 13px;
+            color: #92400e;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        /* ========================================================
+           BUTTONS
+           ======================================================== */
+        .btn-generate {
+            width: 100%;
+            padding: 14px;
+            background: var(--navy-900);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-generate:hover {
+            background: var(--navy-800);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-generate:active { transform: translateY(0); }
+
+        .btn-clear {
+            width: 100%;
+            padding: 11px;
+            background: white;
+            color: var(--gray-600);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all var(--transition);
+        }
+        .btn-clear:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-300);
+            color: var(--gray-800);
+        }
+
+        /* ========================================================
+           RESULTS
+           ======================================================== */
+        .results {
+            display: none;
+            margin-top: 8px;
+        }
+        .results.show { display: block; animation: slideIn 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .result-card {
+            border-radius: var(--radius-lg);
+            padding: 22px 18px;
+            text-align: center;
+            border: 1px solid;
+            position: relative;
+            transition: transform var(--transition);
+        }
+        .result-card:hover { transform: translateY(-1px); }
+        .result-card.promo    { background: var(--blue-50);  border-color: #bfdbfe; }
+        .result-card.dispatch { background: var(--green-50); border-color: #a7f3d0; }
+        .result-card.tcv      { background: var(--amber-50); border-color: var(--amber-100); grid-column: 1 / -1; }
+
+        .result-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 10px;
+            color: var(--gray-500);
+        }
+        .result-value {
+            font-family: var(--font-mono);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+        .result-card.promo    .result-value { color: var(--blue-600); }
+        .result-card.dispatch .result-value { color: var(--green-600); }
+        .result-card.tcv      .result-value { color: #b45309; font-size: 20px; }
+        .result-note {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            margin-top: 8px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            margin-top: 12px;
+            padding: 5px 14px;
+            background: white;
+            border: 1px solid currentColor;
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: all var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .result-card.promo    .copy-btn { color: var(--blue-600); }
+        .result-card.dispatch .copy-btn { color: var(--green-600); }
+        .copy-btn:hover { background: currentColor; }
+        .copy-btn:hover { color: white !important; }
+        .result-card.promo    .copy-btn:hover { background: var(--blue-600); }
+        .result-card.dispatch .copy-btn:hover { background: var(--green-600); }
+
+        .copied-flash {
+            display: none;
+            font-size: 11px;
+            margin-top: 6px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .copied-flash.show { display: block; }
+        .result-card.promo    .copied-flash { color: var(--blue-600); }
+        .result-card.dispatch .copied-flash { color: var(--green-600); }
+
+        .impl-notice {
+            display: none;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .impl-notice.show { display: block; }
+
+        /* ========================================================
+           FINAL REMINDERS + DANCING BEAR
+           Toned down — quiet panel, bear is the warm moment
+           ======================================================== */
+        .final-reminders {
+            display: none;
+            margin-top: 16px;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .final-reminders::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--amber-600) 0%, #b45309 100%);
+        }
+        .final-reminders.show {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            animation: slideIn 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .bear-stage {
+            flex-shrink: 0;
+            width: 88px;
+            height: 100px;
+            position: relative;
+        }
+        .bear {
+            width: 100%;
+            height: 100%;
+            animation: bearDance 1.4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes bearDance {
+            0%   { transform: translateY(0)    rotate(-3deg); }
+            25%  { transform: translateY(-4px) rotate(0deg);  }
+            50%  { transform: translateY(0)    rotate(3deg);  }
+            75%  { transform: translateY(-4px) rotate(0deg);  }
+            100% { transform: translateY(0)    rotate(-3deg); }
+        }
+        .bear-arm-left  { transform-origin: 42px 70px; animation: armWaveL 1.4s ease-in-out infinite; }
+        .bear-arm-right { transform-origin: 78px 70px; animation: armWaveR 1.4s ease-in-out infinite; }
+        @keyframes armWaveL {
+            0%, 100% { transform: rotate(-12deg); }
+            50%      { transform: rotate(15deg);  }
+        }
+        @keyframes armWaveR {
+            0%, 100% { transform: rotate(12deg);  }
+            50%      { transform: rotate(-15deg); }
+        }
+
+        .reminder-content { flex: 1; }
+        .reminder-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--amber-600);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+        .reminder-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .reminder-list li {
+            font-size: 14px;
+            color: var(--gray-800);
+            padding: 5px 0 5px 24px;
+            position: relative;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .reminder-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 14px;
+            height: 14px;
+            background: var(--amber-600);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .reminder-list li::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 13px;
+            width: 6px;
+            height: 3px;
+            border-left: 1.5px solid white;
+            border-bottom: 1.5px solid white;
+            transform: rotate(-45deg);
+        }
+        .reminder-list li strong {
+            color: var(--gray-900);
+            font-weight: 600;
+        }
+
+        /* Removed loud sparkles — the bear carries the personality */
+
+        /* ========================================================
+           BELLS & WHISTLES
+           ======================================================== */
+
+        /* --- Bear blinking eyes --- */
+        .bear-eye {
+            transform-origin: center;
+            animation: blink 4s ease-in-out infinite;
+        }
+        .bear-eye-r { animation-delay: 0.05s; }
+        @keyframes blink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            94%, 96%      { transform: scaleY(0.1); }
+        }
+
+        /* --- Bear backflip celebration on submit --- */
+        .bear.celebrating {
+            animation: bearFlip 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+        }
+        @keyframes bearFlip {
+            0%   { transform: translateY(0)    rotate(0deg)   scale(1); }
+            30%  { transform: translateY(-30px) rotate(180deg) scale(1.1); }
+            60%  { transform: translateY(-20px) rotate(360deg) scale(1.05); }
+            100% { transform: translateY(0)    rotate(360deg) scale(1); }
+        }
+
+        /* --- Confetti from bear --- */
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            opacity: 0;
+            pointer-events: none;
+            border-radius: 1px;
+        }
+        .confetti-piece.go { animation: confettiBurst 900ms ease-out forwards; }
+        @keyframes confettiBurst {
+            0%   { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+            100% { opacity: 0; transform: translate(var(--cx, 0), var(--cy, 0)) rotate(var(--cr, 360deg)) scale(0.5); }
+        }
+
+        /* --- Gradient sheen on result cards --- */
+        .result-card { position: relative; overflow: hidden; }
+        .result-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(105deg,
+                transparent 30%,
+                rgba(255,255,255,0.55) 50%,
+                transparent 70%);
+            transition: left 600ms ease;
+            pointer-events: none;
+        }
+        .result-card:hover::after { left: 130%; }
+
+        /* --- Copy success pulse --- */
+        @keyframes copyPulse {
+            0%   { transform: scale(1);   box-shadow: 0 0 0 0 currentColor; }
+            50%  { transform: scale(1.08); }
+            100% { transform: scale(1);   box-shadow: 0 0 0 12px transparent; }
+        }
+        .copy-btn.success { animation: copyPulse 500ms ease; background: var(--green-600) !important; color: white !important; border-color: var(--green-600) !important; }
+
+        /* --- Invalid shimmer --- */
+        @keyframes shimmerInvalid {
+            0%, 100% { transform: translateX(0); }
+            20%      { transform: translateX(-4px); }
+            40%      { transform: translateX(4px); }
+            60%      { transform: translateX(-3px); }
+            80%      { transform: translateX(3px); }
+        }
+        .invalid-shake {
+            animation: shimmerInvalid 400ms ease;
+            border-color: var(--red-600) !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+        }
+
+        /* --- Count-up cursor effect --- */
+        .result-value.counting {
+            opacity: 0.7;
+        }
+
+        /* --- Recent Deals strip --- */
+        .recent-deals {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 18px;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+        }
+        .recent-deals.show { display: block; animation: slideIn 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+        .recent-deals-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--gray-500);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .recent-deals-clear {
+            font-size: 10px;
+            color: var(--gray-400);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+            padding: 0;
+        }
+        .recent-deals-clear:hover { color: var(--red-600); }
+        .recent-deals-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .recent-chip {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            color: var(--navy-700);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .recent-chip:hover {
+            background: var(--navy-100);
+            border-color: var(--navy-600);
+            transform: translateY(-1px);
+        }
+        .recent-chip-meta {
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        /* --- Keyboard hint badges --- */
+        .kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--gray-600);
+            background: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+        }
+        .btn-generate .kbd {
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.85);
+            border-color: rgba(255,255,255,0.2);
+            margin-left: 8px;
+        }
+        .btn-clear .kbd { margin-left: 8px; }
+        .sound-toggle {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.75);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            z-index: 10;
+        }
+        .sound-toggle:hover {
+            background: rgba(255,255,255,0.16);
+            color: white;
+        }
+        .sound-toggle svg { width: 14px; height: 14px; }
+
+        /* ========================================================
+           FIRM PICKER (combobox: text input + filtered dropdown)
+           ======================================================== */
+        .firm-picker { position: relative; }
+        .firm-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .firm-input-wrap input {
+            flex: 1;
+            padding-right: 88px;
+        }
+        .firm-segment-badge {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: white;
+            display: none;
+            font-family: var(--font-sans);
+        }
+        .firm-segment-badge.show { display: inline-block; }
+        .firm-segment-badge.seg-A { background: var(--navy-700); }
+        .firm-segment-badge.seg-N { background: #6d28d9; }
+        .firm-segment-badge.seg-G { background: #0d9488; }
+        .firm-segment-badge.seg-O { background: var(--gray-600); }
+
+        .firm-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            max-height: 260px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 50;
+            display: none;
+        }
+        .firm-dropdown.show { display: block; }
+        .firm-option {
+            padding: 9px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--gray-800);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--gray-100);
+            transition: background var(--transition);
+        }
+        .firm-option:last-child { border-bottom: none; }
+        .firm-option:hover,
+        .firm-option.active { background: var(--navy-100); }
+        .firm-option-name { flex: 1; font-weight: 500; }
+        .firm-option-tag {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: white;
+            letter-spacing: 0.4px;
+        }
+        .firm-option-tag.tag-A { background: var(--navy-700); }
+        .firm-option-tag.tag-N { background: #6d28d9; }
+        .firm-option-tag.tag-G { background: #0d9488; }
+        .firm-empty {
+            padding: 14px;
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 12px;
+        }
+
+        /* ========================================================
+           MANUAL REP ENTRY (for new hires not in dropdown yet)
+           ======================================================== */
+        .manual-rep-toggle {
+            margin-top: 8px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .manual-rep-link {
+            background: none;
+            border: none;
+            color: var(--navy-600);
+            font-size: 12px;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            padding: 4px 0;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-color: var(--gray-300);
+            transition: color var(--transition);
+        }
+        .manual-rep-link:hover {
+            color: var(--navy-900);
+            text-decoration-color: var(--navy-600);
+        }
+        .manual-rep-link.active {
+            color: var(--navy-900);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .manual-rep-panel {
+            display: none;
+            margin-top: 10px;
+            padding: 16px;
+            background: var(--blue-50);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-md);
+        }
+        .manual-rep-panel.show { display: block; animation: slideIn 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+        .manual-rep-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .manual-rep-field { display: flex; flex-direction: column; }
+        .manual-rep-field label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--gray-600);
+            margin-bottom: 6px;
+        }
+        .manual-rep-field input,
+        .manual-rep-field select {
+            padding: 9px 12px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-family: var(--font-sans);
+            background: white;
+            color: var(--gray-900);
+            font-weight: 500;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .manual-rep-field input:focus,
+        .manual-rep-field select:focus {
+            outline: none;
+            border-color: var(--navy-600);
+            box-shadow: 0 0 0 3px rgba(42, 69, 116, 0.12);
+        }
+        .manual-rep-note {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #1e40af;
+            font-style: italic;
+        }
+
+        /* ========================================================
+           CONTRACT VERIFIER (math check vs contract total)
+           ======================================================== */
+        .verifier {
+            display: none;
+            margin-top: 16px;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+        .verifier.show { display: block; animation: slideIn 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+        .verifier-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .verifier-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--navy-900);
+        }
+        .verifier-subtitle {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+        .verifier-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        /* Per-year inputs grid (responsive: 1-5 columns) */
+        .verifier-years {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+        .verifier-year-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .verifier-year-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--gray-500);
+        }
+        .verifier-year-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .verifier-year-input-wrap::before {
+            content: "$";
+            position: absolute;
+            left: 12px;
+            color: var(--gray-400);
+            font-weight: 600;
+            font-size: 14px;
+            pointer-events: none;
+        }
+        .verifier-year-input-wrap input {
+            padding: 10px 12px 10px 24px !important;
+            font-size: 13px !important;
+        }
+        .verifier-running-total {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            color: var(--gray-700);
+            font-weight: 500;
+            display: none;
+        }
+        .verifier-running-total.show { display: block; }
+        .verifier-running-total .total-value {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--navy-900);
+            margin-left: 6px;
+        }
+        .verifier-field { display: flex; flex-direction: column; }
+        .verifier-field label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--gray-600);
+            margin-bottom: 6px;
+        }
+        .verifier-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .verifier-input-wrap::before {
+            content: "$";
+            position: absolute;
+            left: 12px;
+            color: var(--gray-400);
+            font-weight: 600;
+            font-size: 14px;
+            pointer-events: none;
+        }
+        .verifier input[type="text"] {
+            padding: 11px 14px 11px 24px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: var(--font-mono);
+            background: white;
+            color: var(--gray-900);
+            font-weight: 600;
+            width: 100%;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .verifier input[type="text"]:focus {
+            outline: none;
+            border-color: var(--navy-600);
+            box-shadow: 0 0 0 3px rgba(42, 69, 116, 0.12);
+        }
+
+        .verifier-result {
+            display: none;
+            padding: 16px 18px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            align-items: center;
+            gap: 12px;
+        }
+        .verifier-result.show { display: flex; }
+        .verifier-result.match {
+            background: var(--green-50);
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+        .verifier-result.mismatch {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+        .verifier-result-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .verifier-result.match .verifier-result-icon { background: var(--green-600); color: white; }
+        .verifier-result.mismatch .verifier-result-icon { background: var(--red-600); color: white; }
+        .verifier-result-content { flex: 1; line-height: 1.4; }
+        .verifier-result-headline {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+        }
+        .verifier-result-detail {
+            font-size: 13px;
+            font-family: var(--font-mono);
+            font-weight: 600;
+        }
+
+        .verifier-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--navy-600);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Toggle sound effects" aria-label="Toggle sound">
+            <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg id="soundIconOn"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <div class="header-eyebrow">ALM Sales Operations</div>
+        <h1>Sales Code Lookup</h1>
+        <p>Promo code, dispatch code, and TCV — calculated instantly</p>
+    </div>
+
+    <div class="content">
+
+        <!-- Recent Deals (last 5 lookups, persists in localStorage) -->
+        <div class="recent-deals" id="recentDeals">
+            <div class="recent-deals-title">
+                <span>Recent Lookups</span>
+                <button class="recent-deals-clear" onclick="clearRecentDeals()">Clear</button>
+            </div>
+            <div class="recent-deals-list" id="recentDealsList"></div>
+        </div>
+
+        <!-- Rep Info -->
+        <div class="section">
+            <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Your Information</h2>
+            <div class="form-row">
+                <div class="form-group full">
+                    <label>Your Manager *</label>
+                    <select id="repManager" onchange="calculate()">
+                        <option value="">Select Your Manager</option>
+                        <option value="shawn.harlan@alm.com">Shawn Harlan</option>
+                        <option value="khris.fenton@alm.com">Khris Fenton</option>
+                        <option value="jessica.silveira@alm.com">Jessica Silveira</option>
+                        <option value="jonathan.mcreynolds@alm.com">Jonathan McReynolds</option>
+                    </select>
+                </div>
+            </div>
+            <div class="crm-row">
+                <input type="checkbox" id="crmUpdate">
+                <label for="crmUpdate">⚡ This is a CRM Update</label>
+            </div>
+        </div>
+
+        <!-- Deal Details -->
+        <div class="section">
+            <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Deal Details</h2>
+
+            <!-- Firm Picker — autofills segmentation -->
+            <div class="form-group full firm-picker" style="margin-bottom:14px;">
+                <label>Firm <span style="font-size:11px;font-weight:500;color:var(--gray-500);text-transform:none;letter-spacing:0;margin-left:4px;">Type to search · auto-fills segmentation</span></label>
+                <div class="firm-input-wrap">
+                    <input type="text" id="firmSearch" autocomplete="off" placeholder="Start typing a firm name..." oninput="onFirmSearchInput()" onfocus="onFirmSearchFocus()" onkeydown="onFirmSearchKey(event)">
+                    <span class="firm-segment-badge" id="firmBadge"></span>
+                </div>
+                <div class="firm-dropdown" id="firmDropdown"></div>
+            </div>
+
+            <div class="form-group full" style="margin-bottom:14px;">
+                <label>Account Segmentation *</label>
+                <select id="accountSegmentation" onchange="calculate(); document.getElementById('pceCurrencyPanel').style.display = (this.value==='PCE') ? 'block' : 'none'">
+                    <option value="">Select Segmentation</option>
+                    <option value="Global">Global</option>
+                    <option value="Non-AmLaw">Non-AmLaw</option>
+                    <option value="AmLaw">AmLaw</option>
+                    <option value="GLL">GLL</option>
+                    <option value="GLL-Advisers">GLL Advisers</option>
+                    <option value="NLJ">NLJ</option>
+                    <option value="NYLJ">NYLJ</option>
+                    <option value="LawPro">Law.com Pro / LawPro</option>
+                    <option value="PCE">PCE</option>
+                </select>
+            </div>
+
+            <!-- PCE Currency Picker — only shows when PCE is selected -->
+            <div id="pceCurrencyPanel" style="display:none; margin-bottom:14px;">
+                <label style="font-weight:600;color:#1a1a2e;font-size:13px;display:block;margin-bottom:8px;">PCE Currency *</label>
+                <div style="display:flex;flex-direction:column;background:white;border-radius:8px;border:2px solid #b45309;overflow:hidden;">
+                    <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e2e8f0;cursor:pointer;font-weight:600;font-size:14px;margin:0;">
+                        <input type="radio" name="pceCurrency" value="PCE01" onchange="calculate()" style="accent-color:#b45309;width:18px;height:18px;">
+                        USD — <span class="badge" style="background:#b45309;color:white;">PCE01</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e2e8f0;cursor:pointer;font-weight:600;font-size:14px;margin:0;">
+                        <input type="radio" name="pceCurrency" value="PCE02" onchange="calculate()" style="accent-color:#b45309;width:18px;height:18px;">
+                        EUR — <span class="badge" style="background:#b45309;color:white;">PCE02</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:600;font-size:14px;margin:0;">
+                        <input type="radio" name="pceCurrency" value="PCE03" onchange="calculate()" style="accent-color:#b45309;width:18px;height:18px;">
+                        GBP — <span class="badge" style="background:#b45309;color:white;">PCE03</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group full" style="margin-bottom:14px;">
+                <label>Contract Term *</label>
+                <select id="contractTerm" onchange="calculate()">
+                    <option value="">Select Term</option>
+                    <option value="less1">Less than 1 Year</option>
+                    <option value="1year">1 Year</option>
+                    <option value="2year">2 Year</option>
+                    <option value="3year">3 Year</option>
+                    <option value="4year">4 Year</option>
+                    <option value="5year">5 Year</option>
+                    <option value="less1q">Less Than 1 Year Quarterly</option>
+                    <option value="1q">1 Year Quarterly</option>
+                    <option value="2q">2 Year Quarterly (Yr 1)</option>
+                    <option value="3q">3 Year Quarterly (Yr 1)</option>
+                    <option value="4q">4 Year Quarterly (Yr 1)</option>
+                    <option value="5q">5 Year Quarterly (Yr 1)</option>
+                    <option value="less1sa">Less Than 1 Year Semi Annual</option>
+                    <option value="1sa">1 Year Semi Annual</option>
+                    <option value="2sa">2 Year Semi Annual (Yr 1)</option>
+                    <option value="3sa">3 Year Semi Annual (Yr 1)</option>
+                    <option value="4sa">4 Year Semi Annual (Yr 1)</option>
+                    <option value="5sa">5 Year Semi Annual (Yr 1)</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:10px; max-width:260px;">
+                <label>Number of Seats *</label>
+                <input type="number" id="numSeats" min="1" placeholder="Enter seat count" oninput="calculate()">
+            </div>
+
+            <!-- Legend -->
+            <div class="legend-box">
+                <strong>📌 Dispatch Code Guide</strong>
+                <div class="legend-items">
+                    <div class="legend-item"><span class="badge badge-green">ON</span> 1 Seat</div>
+                    <div class="legend-item"><span class="badge badge-blue">OE</span> Enterprise</div>
+                    <div class="legend-item"><span class="badge badge-purple">OS</span> More than 1 Seat</div>
+                    <div class="legend-item"><span class="badge badge-teal">OL</span> Law.com Pro</div>
+                    <div class="legend-item"><span class="badge badge-red">PO</span> NYLJ</div>
+                    <div class="legend-item"><span class="badge" style="background:#b45309;color:white;">ME</span> PCE / GLL Bundle</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verdict Search -->
+        <div class="section" id="verdictSection">
+            <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>Verdict Search <span style="font-size:11px;font-weight:500;color:var(--gray-500);text-transform:none;letter-spacing:0;margin-left:4px;">Optional</span></h2>
+
+            <div class="impl-grid">
+                <div class="impl-row">
+                    <input type="checkbox" id="vsEnabled" onchange="onVerdictToggle()">
+                    <label for="vsEnabled">Verdict Search</label>
+                </div>
+            </div>
+
+            <div id="vsPanel" style="display:none; margin-top:14px;">
+                <div class="form-group full" style="margin-bottom:12px;">
+                    <label>Billing Frequency</label>
+                    <div class="impl-grid" style="margin-top:6px;">
+                        <div class="impl-row">
+                            <input type="radio" name="vsBilling" id="vsBillingAnnual" value="annual" checked onchange="onVerdictToggle()">
+                            <label for="vsBillingAnnual">Annual <span class="impl-hint">— uses standard promo code for the deal</span></label>
+                        </div>
+                        <div class="impl-row">
+                            <input type="radio" name="vsBilling" id="vsBillingMonthly" value="monthly" onchange="onVerdictToggle()">
+                            <label for="vsBillingMonthly">Monthly <span class="impl-hint">— requires manager approval</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly approval gate -->
+                <div id="vsApprovalPanel" style="display:none; margin-top:8px;">
+                    <div class="impl-notice show" style="background:#fef9c3;border:1px solid #fde047;color:#713f12;display:block;margin-bottom:10px;">
+                        ⚠️ <strong>Monthly billing only allowed with manager approval.</strong>
+                    </div>
+                    <div class="impl-grid">
+                        <div class="impl-row">
+                            <input type="checkbox" id="vsApproved" onchange="calculate()">
+                            <label for="vsApproved">Yes, my manager has approved monthly billing</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementation Type -->
+        <div class="section">
+            <h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Implementation Type <span style="font-size:11px;font-weight:500;color:var(--gray-500);text-transform:none;letter-spacing:0;margin-left:4px;">Select all that apply</span></h2>
+            <div class="impl-grid">
+                <div class="impl-row">
+                    <input type="checkbox" id="implEnterprise" onchange="calculate()">
+                    <label for="implEnterprise">
+                        Enterprise
+                        <span class="badge badge-blue">OE</span>
+                        <span class="impl-hint">→ Dispatch = OE</span>
+                    </label>
+                </div>
+                <div class="impl-row">
+                    <input type="checkbox" id="implMidMarket" onchange="calculate()">
+                    <label for="implMidMarket">
+                        Mid Market Pro
+                        <span class="impl-hint">→ adds <strong>Z</strong> to promo</span>
+                    </label>
+                </div>
+                <div class="impl-row">
+                    <input type="checkbox" id="implLawComPro" onchange="calculate()">
+                    <label for="implLawComPro">
+                        Law.com Pro
+                        <span class="badge badge-teal">OL</span>
+                        <span class="impl-hint">→ Dispatch = OL</span>
+                    </label>
+                </div>
+                <div class="impl-row">
+                    <input type="checkbox" id="implPremiumBundle" onchange="calculate()">
+                    <label for="implPremiumBundle">
+                        Law.com Premium Bundle
+                        <span class="impl-hint">→ adds <strong>P</strong> to promo · TCV 1</span>
+                    </label>
+                </div>
+                <div class="impl-row">
+                    <input type="checkbox" id="implGLLBundle" onchange="calculate()">
+                    <label for="implGLLBundle">
+                        GLL Bundle
+                        <span class="impl-hint">→ TCV 2</span>
+                    </label>
+                </div>
+                <div class="impl-row">
+                    <input type="checkbox" id="implIntlBundle" onchange="calculate()">
+                    <label for="implIntlBundle">
+                        Law.com International Bundle
+                        <span class="impl-hint">→ TCV 3</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+
+        <button class="btn-generate" onclick="calculate(true)">Get My Codes <span class="kbd">↵</span></button>
+
+        <!-- Results -->
+        <div class="results" id="results">
+            <div class="section" style="margin-top:20px; background:#fff; border:2px solid #0f3460;">
+                <h2 style="color:#0f3460;">✅ Your Codes</h2>
+
+                <div class="result-grid">
+                    <div class="result-card promo">
+                        <div class="result-label">Promo Code</div>
+                        <div class="result-value" id="resultPromo">—</div>
+                        <div class="result-note" id="resultPromoNote"></div>
+                        <button class="copy-btn" onclick="copyVal('resultPromo','copiedPromo')">Copy</button>
+                        <div class="copied-flash" id="copiedPromo">✔ Copied!</div>
+                    </div>
+                    <div class="result-card dispatch">
+                        <div class="result-label">Dispatch Code</div>
+                        <div class="result-value" id="resultDispatch">—</div>
+                        <div class="result-note" id="resultDispatchNote"></div>
+                        <button class="copy-btn" onclick="copyVal('resultDispatch','copiedDispatch')">Copy</button>
+                        <div class="copied-flash" id="copiedDispatch">✔ Copied!</div>
+                    </div>
+                </div>
+
+                <div class="result-card tcv" id="tcvCard" style="display:none;">
+                    <div class="result-label">Total Contract Value (TCV)</div>
+                    <div class="result-value" id="resultTCV">—</div>
+                    <div class="result-note" id="resultTCVNote"></div>
+                </div>
+
+                <!-- PCE notice -->
+                <div class="impl-notice" id="pceNotice" style="background:#fef9c3;border:1px solid #fde047;color:#713f12;">
+                    ⚠️ <strong>PCE</strong> — Make sure PCE is noted on the contract and in Salesforce.
+                </div>
+                <!-- CRM notice -->
+                <div class="impl-notice" id="crmNotice" style="background:#fff7ed;border:1px solid #fed7aa;color:#9a3412; margin-top:8px;">
+                    ⚡ <strong>CRM Update</strong> — Remember to add "CRM Update" to the beginning of the subject line.
+                </div>
+            </div>
+
+            <!-- Final Reminders with Dancing Bear -->
+            <div class="final-reminders" id="finalReminders">
+                <div class="bear-stage">
+                    <svg class="bear" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ears (outer) -->
+                        <circle cx="32" cy="28" r="12" fill="#8b4513"/>
+                        <circle cx="88" cy="28" r="12" fill="#8b4513"/>
+                        <!-- Ears (inner) -->
+                        <circle cx="32" cy="28" r="6" fill="#d2691e"/>
+                        <circle cx="88" cy="28" r="6" fill="#d2691e"/>
+                        <!-- Head -->
+                        <ellipse cx="60" cy="42" rx="28" ry="26" fill="#8b4513"/>
+                        <!-- Snout -->
+                        <ellipse cx="60" cy="50" rx="14" ry="10" fill="#f5deb3"/>
+                        <!-- Nose -->
+                        <ellipse cx="60" cy="46" rx="4" ry="3" fill="#2d1810"/>
+                        <!-- Mouth -->
+                        <path d="M 54 54 Q 60 58 66 54" stroke="#2d1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Eyes (blinking) -->
+                        <circle class="bear-eye"   cx="50" cy="38" r="3" fill="#2d1810"/>
+                        <circle class="bear-eye bear-eye-r" cx="70" cy="38" r="3" fill="#2d1810"/>
+                        <!-- Eye sparkles -->
+                        <circle cx="51" cy="37" r="1" fill="white"/>
+                        <circle cx="71" cy="37" r="1" fill="white"/>
+                        <!-- Body -->
+                        <ellipse cx="60" cy="95" rx="24" ry="28" fill="#8b4513"/>
+                        <!-- Belly -->
+                        <ellipse cx="60" cy="98" rx="14" ry="18" fill="#f5deb3"/>
+                        <!-- Left arm (waving) -->
+                        <g class="bear-arm-left">
+                            <ellipse cx="36" cy="85" rx="8" ry="16" fill="#8b4513"/>
+                            <circle cx="34" cy="100" r="6" fill="#8b4513"/>
+                        </g>
+                        <!-- Right arm (waving) -->
+                        <g class="bear-arm-right">
+                            <ellipse cx="84" cy="85" rx="8" ry="16" fill="#8b4513"/>
+                            <circle cx="86" cy="100" r="6" fill="#8b4513"/>
+                        </g>
+                        <!-- Legs / feet -->
+                        <ellipse cx="48" cy="128" rx="9" ry="7" fill="#8b4513"/>
+                        <ellipse cx="72" cy="128" rx="9" ry="7" fill="#8b4513"/>
+                        <circle cx="48" cy="128" r="3" fill="#f5deb3"/>
+                        <circle cx="72" cy="128" r="3" fill="#f5deb3"/>
+                    </svg>
+                </div>
+
+                <div class="reminder-content">
+                    <div class="reminder-title">Before You Send</div>
+                    <ul class="reminder-list">
+                        <li>Make sure the <strong>account address</strong> matches the contract</li>
+                        <li>Make sure the <strong>amount</strong> matches the contract</li>
+                        <li>If more than one product, check the <strong>TOP ID</strong> and <strong>Group ID</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contract Verifier -->
+            <div class="verifier" id="verifier">
+                <div class="verifier-header">
+                    <svg class="verifier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <div class="verifier-title">Contract Total Verifier</div>
+                </div>
+                <div class="verifier-subtitle" id="verifierSubtitle">Enter the amounts as listed on the order form. Tool will sum them and verify against the Salesforce total.</div>
+
+                <!-- Period inputs (dynamically rendered based on term) -->
+                <div id="verifierPeriods" style="margin-bottom:14px;"></div>
+
+                <div class="verifier-field" style="margin-bottom:14px;">
+                    <label>Salesforce Total (per order form)</label>
+                    <div class="verifier-input-wrap">
+                        <input type="text" id="verifierContract" inputmode="decimal" placeholder="0.00" oninput="runVerifier()">
+                    </div>
+                </div>
+
+                <div class="verifier-result" id="verifierResult"></div>
+            </div>
+        </div>
+
+        <button class="btn-clear" onclick="clearAll()">Start Over <span class="kbd">esc</span></button>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // FIRM DATA + PICKER
+    // Source: ALM Model Segmentation list (~595 firms)
+    // Code -> Segmentation mapping:
+    //   A -> AmLaw
+    //   N -> NLJ            (uses NLJ promo code family)
+    //   G -> Global
+    //   O -> Non-AmLaw      (none in current dataset; reserved)
+    // Firms not in this list: rep selects segmentation manually.
+    // ============================================================
+const firmData = [
+    ["A & O Shearman", "G"],
+    ["Abrams, Fensterman, Fensterman, Eisman, Formato, Ferrara, Wolf & Carone", "N"],
+    ["Adams and Reese", "A"],
+    ["Addleshaw Goddard", "G"],
+    ["Ahmuty, Demers & McManus", "N"],
+    ["Akerman", "A"],
+    ["Akin", "A"],
+    ["Allen Matkins Leck Gamble Mallory & Natsis", "A"],
+    ["Allens Operations Pty Ltd", "G"],
+    ["Alston & Bird", "A"],
+    ["Amundsen Davis", "N"],
+    ["Anderson Mori & Tomotsune", "G"],
+    ["Archer & Greiner", "N"],
+    ["ArentFox Schiff", "A"],
+    ["Armstrong Teasdale", "A"],
+    ["Arnall Golden Gregory", "A"],
+    ["Arnold & Porter Kaye Scholer", "A"],
+    ["Ashurst", "G"],
+    ["Atkinson, Andelson, Loya, Ruud & Romo", "G"],
+    ["Axinn, Veltrop & Harkrider", "N"],
+    ["Babst, Calland, Clements and Zomnir", "N"],
+    ["Bae Kim & Lee", "G"],
+    ["Baird Holm", "N"],
+    ["Baker & Hostetler", "A"],
+    ["Baker Botts", "A"],
+    ["Baker McKenzie", "A"],
+    ["Baker, Donelson, Bearman, Caldwell & Berkowitz", "A"],
+    ["Balch & Bingham", "N"],
+    ["Ballard Spahr (merging with Lane Powell)", "A"],
+    ["Banner & Witcoff", "N"],
+    ["Barack Ferrazzano Kirschbaum & Nagelberg", "N"],
+    ["Barclay Damon", "N"],
+    ["Barley Snyder", "N"],
+    ["Barnes & Thornburg", "A"],
+    ["Baron Budd", "N"],
+    ["Bartlit Beck", "N"],
+    ["BASS BERRY & SIMS", "G"],
+    ["Becker & Poliakoff", "N"],
+    ["Beijing DHH Law Firm", "G"],
+    ["Beijing Kangda Law Firm", "G"],
+    ["Bell Nunnally", "N"],
+    ["Benesch, Friedlander, Coplan & Aronoff", "A"],
+    ["Bennett Bricklin & Saltzburg", "N"],
+    ["Berger Montague", "N"],
+    ["Berger Singerman", "N"],
+    ["Bernstein, Shur, Sawyer & Nelson", "N"],
+    ["Berry Appleman & Leiden", "N"],
+    ["Best Best & Krieger", "N"],
+    ["Beveridge & Diamond", "N"],
+    ["BILZIN SUMBERG BAENA PRICE AXE", "G"],
+    ["Bird & Bird", "G"],
+    ["Blake, Cassels & Graydon", "G"],
+    ["Blank Rome", "A"],
+    ["Bodman", "N"],
+    ["Boies Schiller Flexner", "A"],
+    ["Bond, Schoeneck & King", "A"],
+    ["Borden Ladner Gervais", "G"],
+    ["Bose McKinney & Evans", "N"],
+    ["Bowles Rice", "N"],
+    ["Bowman and Brooke", "N"],
+    ["Bracewell", "A"],
+    ["Brach Eichler", "N"],
+    ["Bradley Arant Boult Cummings", "A"],
+    ["Breazeale, Sachse & Wilson", "N"],
+    ["Bressler, Amery & Ross", "N"],
+    ["Bricker Graydon", "N"],
+    ["Brooks, Pierce, McLendon, Humphrey & Leonard", "N"],
+    ["Brown Rudnick", "A"],
+    ["Brownstein Hyatt Farber Schreck", "A"],
+    ["Bryan Cave Leighton Paisner", "A"],
+    ["Buchalter", "A"],
+    ["Buchanan Ingersoll & Rooney", "A"],
+    ["Burke, Williams & Sorensen", "N"],
+    ["Burns White", "N"],
+    ["Burr & Forman", "A"],
+    ["Butler Snow", "A"],
+    ["Butler Weihmuller Katz Craig", "N"],
+    ["Butzel Long", "N"],
+    ["Cades Schutte", "N"],
+    ["Cadwalader, Wickersham & Taft", "A"],
+    ["Cahill Gordon & Reindel", "A"],
+    ["Calfee, Halter & Griswold", "N"],
+    ["Capehart Scatchard", "N"],
+    ["Carlton Fields", "A"],
+    ["Carmody Torrance Sandak & Hennessey", "N"],
+    ["Carter Ledyard & Milburn", "N"],
+    ["Cassiday Schade", "N"],
+    ["CHAMBERLAIN HRDLICKA WILLIAMS", "A"],
+    ["Chapman and Cutler", "A"],
+    ["Charles Russell Speechlys", "G"],
+    ["Chartwell Law Offices", "N"],
+    ["Chiesa Shahinian & Giantomasi", "G"],
+    ["Choate Hall & Stewart", "A"],
+    ["Cipriani & Werner", "N"],
+    ["Clark Hill", "A"],
+    ["Clausen Miller", "N"],
+    ["Clayton Utz", "G"],
+    ["Cleary Gottlieb Steen & Hamilton", "A"],
+    ["Clifford Chance", "G"],
+    ["Clyde & Co.", "G"],
+    ["CMS", "G"],
+    ["Coblentz Patch Duffy & Bass", "N"],
+    ["Cohen & Gresser", "N"],
+    ["Cohen Milstein Sellers & Toll", "N"],
+    ["Cohen Seglias Pallas Greenhall & Furman", "N"],
+    ["Cokinos | Young", "N"],
+    ["Cole Schotz", "A"],
+    ["Cole, Scott & Kissane", "A"],
+    ["Connell Foley", "N"],
+    ["Conner & Winters", "N"],
+    ["Conroy Simberg", "N"],
+    ["Constangy, Brooks, Smith & Prophete", "N"],
+    ["Cooley", "A"],
+    ["Copeland Stair Valz & Lovell", "N"],
+    ["Cordell & Cordell", "N"],
+    ["Corrs Chambers Westgarth", "G"],
+    ["Covington & Burling", "A"],
+    ["COX CASTLE & NICHOLSON", "G"],
+    ["Cozen O'Connor", "A"],
+    ["Cravath, Swaine & Moore", "A"],
+    ["Croke Fairchild Duarte & Beres", "N"],
+    ["Crowe & Dunlevy", "N"],
+    ["Crowell & Moring", "A"],
+    ["Crowley Fleck", "N"],
+    ["Cuatrecasas, Goncalves Pereira", "G"],
+    ["Cullen and Dykman", "N"],
+    ["Curtis, Mallet-Prevost, Colt & Mosle", "N"],
+    ["Cyril Amarchand Mangaldas", "A"],
+    ["DAC Beachcroft", "G"],
+    ["Davis & Gilbert", "N"],
+    ["Davis Graham & Stubbs", "N"],
+    ["Davis Polk & Wardwell", "G"],
+    ["Davis Wright Tremaine", "G"],
+    ["Day Pitney", "A"],
+    ["Debevoise & Plimpton", "A"],
+    ["Dechert", "A"],
+    ["DeHeng Law Offices", "G"],
+    ["DENTONS", "G"],
+    ["DeWitt", "N"],
+    ["Dickie, McCamey & Chilcote", "N"],
+    ["Dickinson Wright", "A"],
+    ["Dilworth Paxson", "N"],
+    ["Dinsmore & Shohl", "A"],
+    ["DLA Piper", "A"],
+    ["Dorsey & Whitney", "A"],
+    ["Downey Brand", "N"],
+    ["Drew Eckl & Farnham", "N"],
+    ["Drummond Woodsum", "N"],
+    ["Duan & Duan", "G"],
+    ["Duane Morris", "A"],
+    ["DWF", "G"],
+    ["Dykema Gossett", "A"],
+    ["Eckert Seamans Cherin & Mellott", "A"],
+    ["Ellenoff Grossman & Schole", "N"],
+    ["Epstein Becker & Green", "G"],
+    ["EVERSHEDS SUTHERLAND", "G"],
+    ["Faegre Drinker Biddle & Reath", "A"],
+    ["Fagen Friedman & Fulfrost", "N"],
+    ["Fangda Partners", "G"],
+    ["Farella Braun + Martel", "N"],
+    ["Farrell Fritz", "N"],
+    ["Fasken", "G"],
+    ["Fennemore Craig", "A"],
+    ["Fenwick & West", "A"],
+    ["Fidal", "G"],
+    ["Fieldfisher", "G"],
+    ["Finn, Dixon & Herling", "N"],
+    ["Finnegan, Henderson, Farabow, Garrett & Dunner", "A"],
+    ["Fish & Richardson", "A"],
+    ["Fisher & Phillips", "A"],
+    ["FisherBroyles", "A"],
+    ["Flaster Greenberg", "N"],
+    ["Foley & Lardner", "A"],
+    ["Foley & Mansfield", "N"],
+    ["Foley Hoag", "A"],
+    ["FordHarrison", "N"],
+    ["Foster Garvey", "N"],
+    ["Foster Swift Collins & Smith", "N"],
+    ["Foulston Siefkin", "N"],
+    ["Fox Rothschild", "A"],
+    ["Fragomen, Del Rey, Bernsen & Loewy", "A"],
+    ["Frankfurt Kurnit Klein & Selz", "N"],
+    ["Fredrikson Byron", "G"],
+    ["FREEMAN MATHIS & GARY LLP", "G"],
+    ["Freshfields Bruckhaus Deringer", "G"],
+    ["Friday, Eldredge & Clark", "N"],
+    ["Fried, Frank, Harris, Shriver & Jacobson", "A"],
+    ["Frost Brown Todd", "A"],
+    ["GableGotwals", "N"],
+    ["Galloway, Johnson, Tompkins, Burr & Smith", "N"],
+    ["Garfunkel Wild", "N"],
+    ["Garrigues", "G"],
+    ["Gateley", "G"],
+    ["Gibbons", "G"],
+    ["Gibson, Dunn & Crutcher", "A"],
+    ["Gide Loyrette Nouel", "G"],
+    ["Glaser Weil", "N"],
+    ["Godfrey & Kahn", "N"],
+    ["Goldberg Kohn", "N"],
+    ["Goldberg Segalla", "A"],
+    ["Goodwin Procter", "A"],
+    ["Gordon Rees Scully Mansukhani", "A"],
+    ["Goulston & Storrs", "A"],
+    ["Gowling WLG", "G"],
+    ["Grandall Law Firm", "G"],
+    ["Gray Reed & McGraw", "N"],
+    ["Gray Robinson", "A"],
+    ["Greenbaum, Rowe, Smith & Davis", "N"],
+    ["Greenberg Glusker Fields Claman & Machtinger", "N"],
+    ["Greenberg Traurig", "A"],
+    ["Greenspoon Marder", "A"],
+    ["Groom Law Group", "N"],
+    ["Guanghe", "G"],
+    ["Guantao Law Firm", "G"],
+    ["Gunderson Dettmer Stough", "G"],
+    ["Gunster", "N"],
+    ["Hagens Berman Sobol Shapiro", "N"],
+    ["Hahn Loeser & Parks", "N"],
+    ["Hall & Evans", "N"],
+    ["Hall Booth Smith", "N"],
+    ["Hall Estill", "N"],
+    ["Hall, Render, Killian, Heath & Lyman", "N"],
+    ["Halloran & Sage", "N"],
+    ["Hamilton, Miller & Birthisel", "N"],
+    ["Hand Arendall Harrison Sale", "N"],
+    ["Hanson Bridgett", "A"],
+    ["Harness, Dickey & Pierce", "N"],
+    ["Harris Beach", "G"],
+    ["Harter Secrest & Emery", "N"],
+    ["Hawkins Parnell & Young", "N"],
+    ["Haynes and Boone", "A"],
+    ["Haynsworth Sinkler Boyd", "N"],
+    ["Heidell, Pittoni, Murphy & Bach", "N"],
+    ["Hengeler Mueller", "G"],
+    ["HeplerBroom", "N"],
+    ["Herbert Smith Freehills", "G"],
+    ["Herrick Feinstein", "A"],
+    ["Heyl, Royster, Voelker & Allen", "N"],
+    ["HFW", "G"],
+    ["Hill Ward Henderson", "N"],
+    ["Hinckley, Allen & Snyder", "A"],
+    ["Hinman, Howard & Kattell", "N"],
+    ["Hinshaw & Culbertson", "A"],
+    ["Hodgson Russ", "A"],
+    ["Hogan Lovells", "A"],
+    ["Holland & Hart", "A"],
+    ["Holland & Knight", "A"],
+    ["Honigman", "A"],
+    ["Howard & Howard", "N"],
+    ["Hughes Hubbard & Reed", "A"],
+    ["Hui Ye Law Firm", "G"],
+    ["Hunton Andrews Kurth", "A"],
+    ["Husch Blackwell", "A"],
+    ["HWL Ebsworth Lawyers", "G"],
+    ["Hylands Law Firm", "G"],
+    ["Ice Miller", "A"],
+    ["Irell & Manella", "A"],
+    ["Irwin Mitchell", "G"],
+    ["Jackson Kelly", "N"],
+    ["Jackson Lewis", "A"],
+    ["Jackson Walker", "A"],
+    ["Jeffer Mangels Butler & Mitchell", "N"],
+    ["Jenner & Block", "A"],
+    ["Jingsh Law Firm", "G"],
+    ["Jingtian & Gongcheng", "G"],
+    ["Johnson & Bell", "N"],
+    ["Jointide Law Firm", "G"],
+    ["Jones Day", "A"],
+    ["JONES WALKER", "G"],
+    ["Jones, Skelton & Hochuli", "N"],
+    ["JT&N", "G"],
+    ["JunHe", "G"],
+    ["JunZeJun Law Offices", "G"],
+    ["K&L Gates", "A"],
+    ["Kahana Feld", "N"],
+    ["Kanner & Pintaluga", "N"],
+    ["Kasowitz Benson Torres", "A"],
+    ["Katten Muchin Rosenman", "A"],
+    ["Kaufman & Canoles", "N"],
+    ["Kaufman Borgeest & Ryan", "N"],
+    ["Kaufman Dolowich Voluck", "N"],
+    ["Kean Miller", "N"],
+    ["Keating Muething & Klekamp", "N"],
+    ["Keker, Van Nest & Peters", "N"],
+    ["Keller and Heckman", "N"],
+    ["Kelley Drye & Warren", "A"],
+    ["Kelley Kronenberg", "N"],
+    ["Kelly Hart & Hallman", "N"],
+    ["Kennedys", "G"],
+    ["Kessler Topaz Meltzer & Check", "N"],
+    ["Khaitan & Co.", "G"],
+    ["Kiernan Trebach", "N"],
+    ["Kilpatrick Townsend & Stockton", "A"],
+    ["Kim & Chang", "G"],
+    ["King & Wood Mallesons", "G"],
+    ["King Spalding", "A"],
+    ["Kirkland & Ellis", "A"],
+    ["Kirton McConkie", "N"],
+    ["Kitch Drutchas Wagner Valitutti & Sherbrook", "N"],
+    ["Klehr Harrison Harvey Branzburg", "N"],
+    ["Knights", "G"],
+    ["Knobbe Martens", "A"],
+    ["Kobre & Kim", "A"],
+    ["Koley Jessen", "N"],
+    ["Kramer Levin Naftalis & Frankel", "A"],
+    ["Krieg DeVault", "N"],
+    ["Kubicki Draper", "N"],
+    ["Kutak Rock", "A"],
+    ["Labaton Keller Sucharow", "N"],
+    ["Lane Powell", "N"],
+    ["Latham & Watkins", "A"],
+    ["Lathrop GPM", "A"],
+    ["Laughlin, Falbo, Levy & Moresi", "N"],
+    ["Lee & Ko", "G"],
+    ["Leech Tishman Fuscaldo & Lampl", "N"],
+    ["Levenfeld Pearlstein", "N"],
+    ["Lewis Brisbois Bisgaard & Smith", "A"],
+    ["Lewis Rice", "N"],
+    ["Lewis Roca Rothgerber Christie", "N"],
+    ["Lewis Thomason", "N"],
+    ["Liebert Cassidy Whitmore", "N"],
+    ["Lieff Cabraser Heimann & Bernstein", "N"],
+    ["Linebarger Goggan Blair & Sampson", "N"],
+    ["Linklaters", "G"],
+    ["Lippes Mathias", "N"],
+    ["Liskow & Lewis", "N"],
+    ["Litchfield Cavo", "N"],
+    ["Littler Mendelson", "A"],
+    ["Locke Lord", "N"],
+    ["Loeb & Loeb", "A"],
+    ["Long An Law Firm", "G"],
+    ["Lowenstein Sandler", "A"],
+    ["Lowndes, Drosdick, Doster, Kantor & Reed", "N"],
+    ["Loyens & Loeff", "G"],
+    ["Lozano Smith", "N"],
+    ["Lydecker", "N"],
+    ["Macfarlanes", "G"],
+    ["Manatt, Phelps & Phillips", "A"],
+    ["Mandelbaum Barrett", "N"],
+    ["Manning & Kass, Ellrod, Ramirez, Trester", "N"],
+    ["Manning Gross + Massenburg", "N"],
+    ["Margolis Edelstein", "N"],
+    ["Marshall, Dennehey, Warner, Coleman & Goggin", "A"],
+    ["Marshall, Gerstein & Borun", "N"],
+    ["Mattos Filho", "G"],
+    ["Mayer Brown", "A"],
+    ["Maynard Nexsen", "N"],
+    ["McAfee & Taft", "N"],
+    ["McCalla Raymer Leibert Pierce", "N"],
+    ["McCarter & English", "A"],
+    ["McCarthy Tetrault", "G"],
+    ["McCormick Barstow", "N"],
+    ["McDermott Will & Emery", "A"],
+    ["McDonald Hopkins", "N"],
+    ["McElroy, Deutsch, Mulvaney & Carpenter", "N"],
+    ["McGlinchey Stafford", "N"],
+    ["McGuireWoods", "A"],
+    ["McKool Smith", "N"],
+    ["McLane Middleton", "N"],
+    ["McLaughlin & Stern", "N"],
+    ["McNees Wallace & Nurick", "N"],
+    ["Meagher & Geer", "N"],
+    ["Merchant & Gould", "N"],
+    ["Michael Best & Friedrich", "A"],
+    ["Milbank", "A"],
+    ["Milber Makris Plousadis & Seiden", "N"],
+    ["Miles & Stockbridge", "A"],
+    ["Miller & Chevalier", "N"],
+    ["Miller & Martin", "N"],
+    ["Miller Canfield", "N"],
+    ["Miller Nash Graham & Dunn", "N"],
+    ["Miller Thomson", "G"],
+    ["Miller, Johnson, Snell & Cummiskey", "N"],
+    ["Minter Ellison", "G"],
+    ["Mintz, Levin, Cohn, Ferris, Glovsky and Popeo", "A"],
+    ["Mintzer Sarowitz Zeris & Willis", "N"],
+    ["Mishcon de Reya", "G"],
+    ["Mitchell Silberberg & Knupp", "N"],
+    ["Mitchell, Williams, Selig, Gates & Woodyard", "N"],
+    ["Montgomery McCracken Walker & Rhoads", "N"],
+    ["Moore Ingram Johnson & Steele", "N"],
+    ["Moore Van Allen", "A"],
+    ["Morgan & Morgan", "N"],
+    ["Morgan, Lewis & Bockius", "A"],
+    ["Mori Hamada & Matsumoto", "G"],
+    ["Morris Manning & Martin", "A"],
+    ["Morris, Nichols, Arsht & Tunnell", "N"],
+    ["Morrison Cohen", "N"],
+    ["Morrison Foerster", "A"],
+    ["Morrison Mahoney", "N"],
+    ["Moses & Singer", "N"],
+    ["Moss & Barnett", "N"],
+    ["Motley Rice", "N"],
+    ["Mound Cotton Wollan & Greengrass", "N"],
+    ["Much Shelist", "N"],
+    ["Munck Wilson Mandala", "N"],
+    ["Munger, Tolles & Olson", "A"],
+    ["Munsch Hardt Kopf & Harr", "N"],
+    ["Murchison & Cumming", "N"],
+    ["Murtha Cullina", "N"],
+    ["Musick, Peeler & Garrett", "N"],
+    ["Nagashima Ohno & Tsunematsu", "G"],
+    ["Neal, Gerber & Eisenberg", "N"],
+    ["Nelson Mullins Riley & Scarborough", "A"],
+    ["Nishimura & Asahi", "G"],
+    ["Nixon Peabody", "A"],
+    ["Noerr", "G"],
+    ["Norris McLaughlin & Marcus", "N"],
+    ["Norton Rose Fulbright", "A"],
+    ["Nossaman", "N"],
+    ["Nutter McClennen & Fish", "N"],
+    ["Nyemaster Goode", "N"],
+    ["Obermayer Rebmann Maxwell & Hippel", "N"],
+    ["Offit Kurman", "A"],
+    ["Ogletree, Deakins, Nash, Smoak & Stewart", "A"],
+    ["Olshan Frome Wolosky", "N"],
+    ["O'Melveny & Myers", "A"],
+    ["Orrick, Herrington & Sutcliffe", "A"],
+    ["Osborne Clarke", "G"],
+    ["Osler, Hoskin & Harcourt", "G"],
+    ["Parker Poe Adams & Bernstein", "N"],
+    ["Parsons Behle & Latimer", "N"],
+    ["Patterson Belknap Webb & Tyler", "A"],
+    ["Paul Hastings", "A"],
+    ["Paul, Weiss, Rifkind, Wharton & Garrison", "A"],
+    ["Peckar & Abramson", "N"],
+    ["Perkins Coie", "A"],
+    ["Phelps Dunbar", "A"],
+    ["Phillips Lytle", "N"],
+    ["Pierce Atwood", "N"],
+    ["Pillsbury Winthrop Shaw Pittman", "A"],
+    ["Pinsent Masons", "G"],
+    ["Plunkett Cooney", "N"],
+    ["Polsinelli", "A"],
+    ["Porter Hedges", "N"],
+    ["Porter Wright Morris & Arthur", "A"],
+    ["Porzio, Bromberg & Newman", "N"],
+    ["Post & Schell", "N"],
+    ["Potter Anderson & Corroon", "N"],
+    ["Poyner Spruill", "N"],
+    ["Preti, Flaherty, Beliveau & Pachios", "N"],
+    ["Prince Lobel Tye", "N"],
+    ["Procopio, Cory, Hargreaves & Savitch", "A"],
+    ["Proskauer Rose", "A"],
+    ["Pryor Cashman", "A"],
+    ["Pullman & Comley", "N"],
+    ["Quarles & Brady", "A"],
+    ["Quinn Emanuel Urquhart & Sullivan", "A"],
+    ["Quintairos, Prieto, Wood & Boyer", "N"],
+    ["Rajah & Tann Asia", "G"],
+    ["Rawle & Henderson", "N"],
+    ["Ray Quinney & Nebeker", "N"],
+    ["Reed Smith", "A"],
+    ["Reinhart Boerner Van Deuren", "N"],
+    ["Reminger", "N"],
+    ["Richards, Layton & Finger", "N"],
+    ["Riemer & Braunstein", "N"],
+    ["Riker Danzig Scherer Hyland & Perretti", "N"],
+    ["Rivkin Radler", "N"],
+    ["Robbins Geller Rudman & Dowd", "N"],
+    ["Robins Kaplan", "A"],
+    ["Robinson & Cole", "A"],
+    ["Robinson, Bradshaw & Hinson", "N"],
+    ["Rodl & Partner", "G"],
+    ["Roetzel & Andress", "N"],
+    ["Ropers Majeski", "N"],
+    ["Ropes & Gray", "A"],
+    ["Rosenberg & Estis", "N"],
+    ["Rumberger Kirk & Caldwell", "N"],
+    ["Rutan & Tucker", "A"],
+    ["Sandberg Phoenix & Von Gontard", "N"],
+    ["Saul Ewing Arnstein & Lehr", "A"],
+    ["Schenck, Price, Smith & King", "N"],
+    ["Schulte Roth & Zabel", "A"],
+    ["Schwabe, Williamson & Wyatt", "N"],
+    ["Schwegman Lundberg & Woessner", "N"],
+    ["Scopelitis, Garvin, Light, Hanson & Feary", "N"],
+    ["Segal McCambridge Singer & Mahoney", "N"],
+    ["Selendy Gay", "N"],
+    ["Seward & Kissel", "N"],
+    ["Seyfarth Shaw", "A"],
+    ["Shardul Amarchand Mangaldas & Co.", "G"],
+    ["Sheppard, Mullin, Richter & Hampton", "A"],
+    ["Sherman & Howard", "N"],
+    ["Shin & Kim", "G"],
+    ["Shipman & Goodwin", "N"],
+    ["Shook, Hardy & Bacon", "A"],
+    ["Shoosmiths", "G"],
+    ["Shulman Rogers", "N"],
+    ["Shumaker, Loop & Kendrick", "A"],
+    ["Shutts & Bowen", "A"],
+    ["Sidley Austin", "A"],
+    ["Sills Cummis & Gross", "N"],
+    ["Simmons Hanly Conroy", "N"],
+    ["Simmons Simmons", "G"],
+    ["Simpson Thacher & Bartlett", "A"],
+    ["Siqueira Castro", "G"],
+    ["Skadden, Arps, Slate, Meagher & Flom", "A"],
+    ["Slaughter and May", "G"],
+    ["Smith Gambrell & Russell", "A"],
+    ["Smith, Anderson, Blount, Dorsett, Mitchell & Jernigan", "N"],
+    ["Snell & Wilmer", "A"],
+    ["Spencer Fane", "A"],
+    ["Spilman Thomas & Battle", "N"],
+    ["Squire Patton Boggs", "A"],
+    ["Stark & Stark", "N"],
+    ["Stearns Weaver Miller Weissler Alhadeff & Sitterson", "N"],
+    ["Stephenson Harwood", "G"],
+    ["Steptoe", "A"],
+    ["Steptoe & Johnson PLLC", "N"],
+    ["Sterne, Kessler, Goldstein & Fox", "N"],
+    ["Stikeman Elliott (S &E Services)", "G"],
+    ["Stinson", "A"],
+    ["Stites & Harbison", "N"],
+    ["Stoel Rives", "A"],
+    ["Stoll Keenon Ogden", "N"],
+    ["Stradley Ronon Stevens & Young", "G"],
+    ["Stevens Lee", "G"],
+    ["Stradling Yocca Carlson & Rauth", "N"],
+    ["Sullivan & Cromwell", "A"],
+    ["Sullivan & Worcester", "N"],
+    ["Susman Godfrey", "A"],
+    ["Swanson, Martin & Bell", "N"],
+    ["Swift, Currie, McGhee & Hiers", "N"],
+    ["Taft Stettinius & Hollister", "A"],
+    ["Tahota Law Firm", "G"],
+    ["Tarter Krinsky & Drogin", "N"],
+    ["Taylor English Duma", "N"],
+    ["TAYLOR WESSING", "G"],
+    ["Thomas, Thomas & Hafer", "N"],
+    ["Thompson Coburn", "A"],
+    ["Thompson Coe, Cousins & Irons", "N"],
+    ["Thompson Hine", "A"],
+    ["Tian Yuan Law Firm", "G"],
+    ["TMI Associates", "G"],
+    ["Tonkon Torp", "N"],
+    ["Traub Lieberman Straus & Shrewsberry", "N"],
+    ["Travers Smith", "G"],
+    ["Tressler", "N"],
+    ["Troutman Pepper (Merging wtih Locke Lord 1/1/25)", "A"],
+    ["Tucker Ellis", "G"],
+    ["UB Greensfelder", "N"],
+    ["URIA MENENDEZ", "G"],
+    ["V&T Law Firm", "G"],
+    ["Van Ness Feldman", "N"],
+    ["Varnum", "N"],
+    ["Vedder Price", "A"],
+    ["Venable", "A"],
+    ["Vernis & Bowling", "N"],
+    ["Verrill Dana", "N"],
+    ["Vinson & Elkins", "A"],
+    ["von Briesen & Roper", "N"],
+    ["Vorys, Sater, Seymour and Pease", "A"],
+    ["W&H Law Firm", "G"],
+    ["Wachtell, Lipton, Rosen & Katz", "A"],
+    ["Ward and Smith", "N"],
+    ["Warner Norcross + Judd", "N"],
+    ["Watson Farley & Williams", "G"],
+    ["Weber Gallagher Simpson Stapleton Fires & Newby", "N"],
+    ["Weightmans", "G"],
+    ["Weil, Gotshal & Manges", "A"],
+    ["Weinberg Wheeler Hudgins", "G"],
+    ["Weiss, Serota, Helfman, Cole & Bierman", "N"],
+    ["Weitz & Luxenberg", "N"],
+    ["Wheeler Trigg O'Donnell", "N"],
+    ["White and Williams", "N"],
+    ["White Case", "A"],
+    ["Whiteford Taylor Preston", "N"],
+    ["Wicker Smith O'Hara McCoy & Ford", "N"],
+    ["Wiggin and Dana", "N"],
+    ["Wilentz, Goldman & Spitzer", "N"],
+    ["Wiley Rein", "A"],
+    ["Williams & Connolly", "A"],
+    ["Williams Mullen", "A"],
+    ["Willkie Farr & Gallagher", "A"],
+    ["Wilmer Cutler Pickering Hale and Dorr", "A"],
+    ["Wilson Elser Moskowitz Edelman & Dicker", "A"],
+    ["Wilson Sonsini Goodrich & Rosati", "A"],
+    ["Windels Marx Lane & Mittendorf", "N"],
+    ["Winstead", "A"],
+    ["Winston & Strawn", "A"],
+    ["Winthrop & Weinstine", "N"],
+    ["Withers", "G"],
+    ["Wolf, Greenfield & Sacks", "N"],
+    ["Womble Bond Dickinson (Merging with Lewis Roca)", "A"],
+    ["Wood Smith Henning & Berman", "N"],
+    ["Woods Oviatt Gilman", "N"],
+    ["Woods Rogers", "N"],
+    ["Wyatt, Tarrant & Combs", "N"],
+    ["Wyrick Robbins Yates & Ponton", "N"],
+    ["Yingke", "G"],
+    ["Young Conaway Stargatt & Taylor", "N"],
+    ["Yulchon", "G"],
+    ["Zelle", "N"],
+    ["Zhong Lun Law Firm", "G"],
+    ["Zhong Yin Law Firm", "G"]
+];
+
+    const codeToSegmentation = {
+        'A': 'AmLaw',
+        'N': 'NLJ',
+        'G': 'Global',
+        'O': 'Non-AmLaw'
+    };
+
+    // Internal state
+    let firmDropdownActiveIndex = -1;
+    let firmDropdownVisible = [];
+
+    function normalizeForSearch(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function renderFirmDropdown(query) {
+        const dropdown = document.getElementById('firmDropdown');
+        const norm = normalizeForSearch(query);
+        let matches;
+        if (!norm) {
+            // No query: show top alphabetical (limit to first 50 for perf)
+            matches = firmData.slice(0, 50);
+        } else {
+            // Score: starts-with > contains
+            const starts = [];
+            const contains = [];
+            for (const [name, code] of firmData) {
+                const n = normalizeForSearch(name);
+                if (n.startsWith(norm)) starts.push([name, code]);
+                else if (n.includes(norm)) contains.push([name, code]);
+                if (starts.length + contains.length >= 50) break;
+            }
+            matches = starts.concat(contains).slice(0, 50);
+        }
+        firmDropdownVisible = matches;
+        firmDropdownActiveIndex = matches.length > 0 ? 0 : -1;
+
+        if (matches.length === 0) {
+            dropdown.innerHTML = '<div class="firm-empty">No matches in firm list.<br>Select segmentation manually below.</div>';
+        } else {
+            dropdown.innerHTML = matches.map((m, i) => {
+                const [name, code] = m;
+                return '<div class="firm-option' + (i === 0 ? ' active' : '') + '" data-index="' + i + '" onmousedown="selectFirm(' + i + ')">' +
+                    '<span class="firm-option-name">' + escapeHtml(name) + '</span>' +
+                    '<span class="firm-option-tag tag-' + code + '">' + code + '</span>' +
+                    '</div>';
+            }).join('');
+        }
+        dropdown.classList.add('show');
+    }
+
+    function onFirmSearchInput() {
+        const q = document.getElementById('firmSearch').value;
+        renderFirmDropdown(q);
+        const badge = document.getElementById('firmBadge');
+        // Clear badge if user emptied the field
+        if (!q) {
+            badge.classList.remove('show');
+            return;
+        }
+        // If the rep has typed enough to look like a real firm name (3+ chars)
+        // and zero matches were found, auto-select Non-AmLaw segmentation.
+        // This handles the "firm not in the list" case — most non-listed firms
+        // are Non-AmLaw by default.
+        if (q.trim().length >= 3 && firmDropdownVisible.length === 0) {
+            document.getElementById('accountSegmentation').value = 'Non-AmLaw';
+            document.getElementById('pceCurrencyPanel').style.display = 'none';
+            badge.textContent = 'Non-AmLaw';
+            badge.className = 'firm-segment-badge show seg-O';
+            calculate(false);
+        }
+    }
+    function onFirmSearchFocus() {
+        const q = document.getElementById('firmSearch').value;
+        renderFirmDropdown(q);
+    }
+    function onFirmSearchKey(e) {
+        const dropdown = document.getElementById('firmDropdown');
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            firmDropdownActiveIndex = Math.min(firmDropdownActiveIndex + 1, firmDropdownVisible.length - 1);
+            updateActiveFirmOption();
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            firmDropdownActiveIndex = Math.max(firmDropdownActiveIndex - 1, 0);
+            updateActiveFirmOption();
+        } else if (e.key === 'Enter') {
+            if (firmDropdownVisible.length > 0 && firmDropdownActiveIndex >= 0) {
+                e.preventDefault();
+                selectFirm(firmDropdownActiveIndex);
+            }
+        } else if (e.key === 'Escape') {
+            dropdown.classList.remove('show');
+        }
+    }
+    function updateActiveFirmOption() {
+        const opts = document.querySelectorAll('#firmDropdown .firm-option');
+        opts.forEach((el, i) => el.classList.toggle('active', i === firmDropdownActiveIndex));
+        const active = opts[firmDropdownActiveIndex];
+        if (active) active.scrollIntoView({ block: 'nearest' });
+    }
+
+    function selectFirm(index) {
+        const m = firmDropdownVisible[index];
+        if (!m) return;
+        const [name, code] = m;
+        document.getElementById('firmSearch').value = name;
+        document.getElementById('firmDropdown').classList.remove('show');
+
+        const seg = codeToSegmentation[code];
+        if (seg) {
+            document.getElementById('accountSegmentation').value = seg;
+            // Trigger PCE panel toggle (mirrors the inline handler on the select)
+            document.getElementById('pceCurrencyPanel').style.display = (seg === 'PCE') ? 'block' : 'none';
+            // Show segment badge inline in firm input
+            const badge = document.getElementById('firmBadge');
+            badge.textContent = seg;
+            badge.className = 'firm-segment-badge show seg-' + code;
+            // Recalculate
+            calculate(false);
+        }
+    }
+
+    // Close firm dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.firm-picker')) {
+            const dd = document.getElementById('firmDropdown');
+            if (dd) dd.classList.remove('show');
+        }
+    });
+
+
+    // ============================================================
+    // MANAGER -> PROMO CODE FAMILY MAPPING
+    // Reps select their manager directly. The manager determines which
+    // promo code family applies for Non-AmLaw and NYLJ deals.
+    //
+    //   Shawn Harlan          -> Non-AmLaw    (!SGRP family)
+    //   Khris Fenton          -> Non-AmLaw-JK (!SJSI family)
+    //   Jessica Silveira      -> Non-AmLaw-JK (!SJSI family)
+    //   Jonathan McReynolds   -> Non-AmLaw-JK (!SJSI family) [UNCONFIRMED]
+    // ============================================================
+    const managerToVariant = {
+        'shawn.harlan@alm.com':        'Non-AmLaw',
+        'khris.fenton@alm.com':        'Non-AmLaw-JK',
+        'jessica.silveira@alm.com':    'Non-AmLaw-JK',
+        'jonathan.mcreynolds@alm.com': 'Non-AmLaw-JK'
+    };
+
+    // Helper: resolve the correct Non-AmLaw variant from the selected manager.
+    // Returns a variant key into promoCodes, or null if no manager selected.
+    function resolveNonAmLawVariantForManager(managerEmail) {
+        if (!managerEmail) return null;
+        return managerToVariant[managerEmail] || null;
+    }
+
+    // ============================================================
+    // VERDICT SEARCH - MONTHLY PROMO CODES
+    // Source: ALM Verdict Search lookup screenshot (provided by user).
+    // Codes for monthly billing only - annual uses the standard
+    // segmentation/manager promo code (no special handling needed).
+    //
+    // Code families by manager:
+    //   Shawn Harlan (!AMLW family)  -> for AmLaw deals only
+    //   Khris/Jessica (!SJSI family) -> for any deal type
+    //
+    // !AMLWM11 is flagged "ONLY ON !AMLW" in source - i.e. it can only
+    // be used when the firm is AmLaw + manager is Shawn.
+    // ============================================================
+    const verdictMonthlyPromo = {
+        // Shawn's team -> AmLaw family (only used when seg = AmLaw)
+        'AMLW': {
+            '1year': '!AMLWM11',
+            '2year': '!AMLWMY2',
+            '3year': '!AMLWMY3'
+        },
+        // Khris/Jessica/Jonathan -> SJSI family
+        'SJSI': {
+            '1year': '!SJSIM',
+            '2year': '!SJSIMY2',
+            '3year': '!SJSIMY3'
+        }
+    };
+
+    // Resolves the right Verdict Search monthly code based on the deal's
+    // segmentation, manager, and term. Returns { code, note } or null.
+    function resolveVerdictMonthlyCode(seg, managerEmail, term) {
+        if (!managerEmail || !term) return null;
+        // Only 1/2/3-year terms are supported for Verdict monthly per source data
+        if (!['1year', '2year', '3year'].includes(term)) {
+            return { code: 'N/A', note: 'Verdict monthly only supports 1, 2, or 3 year terms' };
+        }
+        const isShawn = managerEmail === 'shawn.harlan@alm.com';
+        // !AMLW family is restricted to AmLaw deals on Shawn's team
+        if (isShawn && seg === 'AmLaw') {
+            return { code: verdictMonthlyPromo.AMLW[term], note: 'Verdict Search monthly (AmLaw)' };
+        }
+        // Everyone else uses SJSI family
+        return { code: verdictMonthlyPromo.SJSI[term], note: 'Verdict Search monthly' };
+    }
+
+    const promoCodes = {
+        'Global': {
+            'less1':'!GLBL','1year':'!GLBL','2year':'!GLBLY2','3year':'!GLBLY3','4year':'!GLBLY4','5year':'!GLBLY5',
+            '1month':'!GLBLM','2month':'!GLBLMY2','3month':'!GLBLMY3','4month':'!GLBLMY4','5month':'!GLBLMY5',
+            'less1q':'!GLBLQ','1q':'!GLBLQ','2q':'!GLBLQY2','3q':'!GLBLQY3','4q':'!GLBLQY4','5q':'!GLBLQY5',
+            'less1sa':'!GLBLH','1sa':'!GLBLH','2sa':'!GLBLHY2','3sa':'!GLBLHY3','4sa':'!GLBLHY4','5sa':'!GLBLHY5'
+        },
+        'Non-AmLaw': {
+            'less1':'!SGRP','1year':'!SGRP','2year':'!SGRPY2','3year':'!SGRPY3','4year':'!SGRPY4','5year':'!SGRPY5',
+            '1month':'!SGRPM11','2month':'!SGRPMY2','3month':'!SGRPMY3','4month':'!SGRPMY4','5month':'!SGRPMY5',
+            'less1q':'!SGRPQ','1q':'!SGRPQ','2q':'!SGRPQY2','3q':'!SGRPQY3','4q':'!SGRPQY3','5q':'!SGRPQY3',
+            'less1sa':'!SGRPH','1sa':'!SGRPH','2sa':'!SGRPHY2','3sa':'!SGRPHY3','4sa':'!SGRPHY4','5sa':'!SGRPHY5'
+        },
+        'Non-AmLaw-JK': {
+            'less1':'!SJSI','1year':'!SJSI','2year':'!SJSIY2','3year':'!SJSIY3','4year':'!SJSIY4','5year':'!SJSIY5',
+            '1month':'!SJSIM11','2month':'!SJSIMY2','3month':'!SJSIMY3','4month':'!SJSIMY4','5month':'!SJSIMY5',
+            'less1q':'!SJSIQ','1q':'!SJSIQ','2q':'!SJSIQY2','3q':'!SJSIQY3','4q':'!SJSIQY4','5q':'!SJSIQY5',
+            'less1sa':'!SJSIH','1sa':'!SJSIH','2sa':'!SJSIHY2','3sa':'!SJSIHY3','4sa':'!SJSIHY4','5sa':'!SJSIHY5'
+        },
+        'AmLaw': {
+            'less1':'!AMLW','1year':'!AMLW','2year':'!AMLWY2','3year':'!AMLWY3','4year':'!AMLWY4','5year':'!AMLWY5',
+            '1month':'!AMLWM11','2month':'!AMLWMY2','3month':'!AMLWMY3','4month':'!AMLWMY4','5month':'!AMLWMY5',
+            'less1q':'!AMLWQ','1q':'!AMLWQ','2q':'!AMLWQY2','3q':'!AMLWQY3','4q':'!AMLWQY4','5q':'!AMLWQY5',
+            'less1sa':'!AMLWH','1sa':'!AMLWH','2sa':'!AMLWHY2','3sa':'!AMLWHY3','4sa':'!AMLWHY4','5sa':'!AMLWHY5'
+        },
+        'GLL': {
+            'less1':'MSHP','1year':'MSHP','2year':'MSHP','3year':'MSHP','4year':'MSHP','5year':'MSHP',
+            '1month':'MSHP','2month':'MSHP','3month':'MSHP','4month':'MSHP','5month':'MSHP',
+            'less1q':'MSHPQ','1q':'MSHPQ','2q':'MSHPQ','3q':'MSHPQ','4q':'MSHPQ','5q':'MSHPQ',
+            'less1sa':'MSHPQ','1sa':'MSHPQ','2sa':'MSHPQ','3sa':'MSHPQ','4sa':'MSHPQ','5sa':'MSHPQ'
+        },
+        'GLL-Advisers': {
+            'less1':'MSHP','1year':'MSHP','2year':'MSHP','3year':'MSHP','4year':'MSHP','5year':'MSHP',
+            '1month':'MSHP','2month':'MSHP','3month':'MSHP','4month':'MSHP','5month':'MSHP',
+            'less1q':'MSHPQ','1q':'MSHPQ','2q':'MSHPQ','3q':'MSHPQ','4q':'MSHPQ','5q':'MSHPQ',
+            'less1sa':'MSHPQ','1sa':'MSHPQ','2sa':'MSHPQ','3sa':'MSHPQ','4sa':'MSHPQ','5sa':'MSHPQ'
+        },
+        'NLJ': {
+            'less1':'!NLJO','1year':'!NLJO11','2year':'!NLJOY2','3year':'!NLJOY3','4year':'!NLJOY4','5year':'!NLJOY5',
+            '1month':'!NLJOM','2month':'!NLJOMY2','3month':'!NLJOMY3','4month':'!NLJOMY4','5month':'!NLJOMY5',
+            'less1q':'!NLJOQ','1q':'!NLJOQ','2q':'!NLJOQY2','3q':'!NLJOQY3','4q':'!NLJOQY4','5q':'!NLJOQY5',
+            'less1sa':'!NLJOH','1sa':'!NLJOH','2sa':'!NLJOHY2','3sa':'!NLJOHY3','4sa':'!NLJOHY4','5sa':'!NLJOHY5'
+        },
+        'LawPro': {
+            'less1':'!SGRPW','1year':'!SGRPW','2year':'!SGRPWY2','3year':'!SGRPWY3','4year':'!SGRPWY4','5year':'!SGRPWY5',
+            '1month':'!SGRPM11','2month':'!SGRPMY2','3month':'!SGRPMY3','4month':'!SGRPMY4','5month':'!SGRPMY5',
+            'less1q':'!SGRPQ','1q':'!SGRPQ','2q':'!SGRPQY2','3q':'!SGRPQY3','4q':'!SGRPQY3','5q':'!SGRPQY3',
+            'less1sa':'!SGRPH','1sa':'!SGRPH','2sa':'!SGRPHY2','3sa':'!SGRPHY3','4sa':'!SGRPHY4','5sa':'!SGRPHY5'
+        },
+        'LawIntl': {
+            'less1':'Contact Ops','1year':'Contact Ops','2year':'Contact Ops','3year':'Contact Ops','4year':'Contact Ops','5year':'Contact Ops',
+            '1month':'Contact Ops','2month':'Contact Ops','3month':'Contact Ops','4month':'Contact Ops','5month':'Contact Ops',
+            'less1q':'Contact Ops','1q':'Contact Ops','2q':'Contact Ops','3q':'Contact Ops','4q':'Contact Ops','5q':'Contact Ops',
+            'less1sa':'Contact Ops','1sa':'Contact Ops','2sa':'Contact Ops','3sa':'Contact Ops','4sa':'Contact Ops','5sa':'Contact Ops'
+        },
+        'NYLJ': {
+            'less1':'!SGRP','1year':'!SGRP','2year':'!SGRPY2','3year':'!SGRPY3','4year':'!SGRPY4','5year':'!SGRPY5',
+            '1month':'!SGRPM11','2month':'!SGRPMY2','3month':'!SGRPMY3','4month':'!SGRPMY4','5month':'!SGRPMY5',
+            'less1q':'!SGRPQ','1q':'!SGRPQ','2q':'!SGRPQY2','3q':'!SGRPQY3','4q':'!SGRPQY3','5q':'!SGRPQY3',
+            'less1sa':'!SGRPH','1sa':'!SGRPH','2sa':'!SGRPHY2','3sa':'!SGRPHY3','4sa':'!SGRPHY4','5sa':'!SGRPHY5'
+        }
+    };
+
+    function calculate(userTriggered) {
+        const seg   = document.getElementById('accountSegmentation').value;
+        const term  = document.getElementById('contractTerm').value;
+        const seats = parseInt(document.getElementById('numSeats').value) || 0;
+        const managerEmail = document.getElementById('repManager').value;
+
+        const isEnterprise    = document.getElementById('implEnterprise').checked;
+        const isMidMarket     = document.getElementById('implMidMarket').checked;
+        const isLawComPro     = document.getElementById('implLawComPro').checked;
+        const isPremiumBundle = document.getElementById('implPremiumBundle').checked;
+        const isGLLBundle     = document.getElementById('implGLLBundle').checked;
+        const isIntlBundle    = document.getElementById('implIntlBundle').checked;
+        const isPCE01         = document.querySelector('input[name="pceCurrency"][value="PCE01"]')?.checked;
+        const isPCE02         = document.querySelector('input[name="pceCurrency"][value="PCE02"]')?.checked;
+        const isPCE03         = document.querySelector('input[name="pceCurrency"][value="PCE03"]')?.checked;
+        const isCRM           = document.getElementById('crmUpdate').checked;
+
+        // Verdict Search inputs (read here so they're available downstream)
+        const isVerdict           = document.getElementById('vsEnabled') ? document.getElementById('vsEnabled').checked : false;
+        const vsBilling           = document.querySelector('input[name="vsBilling"]:checked');
+        const vsBillingType       = vsBilling ? vsBilling.value : '';
+        const vsManagerApproved   = document.getElementById('vsApproved') ? document.getElementById('vsApproved').checked : false;
+
+        // Show/hide PCE currency panel
+        document.getElementById('pceCurrencyPanel').style.display = (seg === 'PCE') ? 'block' : 'none';
+
+        if (!seg || !term || seats < 1) return;
+        if (seg === 'PCE' && !isPCE01 && !isPCE02 && !isPCE03) return;
+
+        // --- Promo Code ---
+        let basePromo = '';
+        let promoNote = '';
+
+        if (seg === 'PCE') {
+            if (isPCE01) { basePromo = 'PCE01'; promoNote = 'USD Currency'; }
+            else if (isPCE02) { basePromo = 'PCE02'; promoNote = 'EUR Currency'; }
+            else if (isPCE03) { basePromo = 'PCE03'; promoNote = 'GBP Currency'; }
+        } else if (seg === 'NYLJ' || seg === 'Non-AmLaw') {
+            // Route NYLJ and Non-AmLaw selections through manager -> variant.
+            // NYLJ uses the same promo code families as Non-AmLaw, determined by manager.
+            // Shawn's team   -> Non-AmLaw    (!SGRP family)
+            // Khris/Jessica  -> Non-AmLaw-JK (!SJSI family)
+            const resolvedVariant = resolveNonAmLawVariantForManager(managerEmail);
+
+            if (!managerEmail) {
+                basePromo = 'Select Manager';
+                promoNote = 'Select your manager to get the correct ' + seg + ' promo code';
+            } else if (!resolvedVariant) {
+                basePromo = 'N/A';
+                promoNote = 'Manager not in mapping — escalate to Ops';
+            } else {
+                basePromo = (promoCodes[resolvedVariant] && promoCodes[resolvedVariant][term]) ? promoCodes[resolvedVariant][term] : 'N/A';
+                const variantLabel = (resolvedVariant === 'Non-AmLaw') ? 'Non-AmLaw (!SGRP)' : 'Non-AmLaw-JK (!SJSI)';
+                if (seg === 'NYLJ') {
+                    promoNote = 'NYLJ → ' + variantLabel;
+                } else {
+                    promoNote = variantLabel;
+                }
+            }
+        } else {
+            basePromo = (promoCodes[seg] && promoCodes[seg][term]) ? promoCodes[seg][term] : 'N/A';
+        }
+
+        if (isMidMarket && basePromo !== 'N/A' && basePromo !== 'Contact Ops' && basePromo !== 'Select Manager') {
+            basePromo = basePromo + 'Z';
+            promoNote = promoNote ? promoNote + ' · Z appended for Mid Market Pro' : 'Z appended for Mid Market Pro';
+        }
+
+        // --- Verdict Search override ---
+        // If Verdict Search is enabled with monthly billing AND manager has approved,
+        // override the promo code with the appropriate Verdict monthly code.
+        // If monthly is selected but not approved, show a clear "approval needed" state.
+        if (isVerdict && vsBillingType === 'monthly') {
+            if (!vsManagerApproved) {
+                basePromo = 'Approval Needed';
+                promoNote = 'Verdict Search monthly billing requires manager approval';
+            } else {
+                const verdictResult = resolveVerdictMonthlyCode(seg, managerEmail, term);
+                if (verdictResult) {
+                    basePromo = verdictResult.code || 'N/A';
+                    promoNote = verdictResult.note;
+                }
+            }
+        } else if (isVerdict && vsBillingType === 'annual') {
+            // Annual Verdict uses standard promo code; just append a note
+            promoNote = promoNote ? promoNote + ' · Verdict Search (annual)' : 'Verdict Search (annual)';
+        }
+
+        document.getElementById('resultPromo').textContent = basePromo;
+        document.getElementById('resultPromoNote').textContent = promoNote;
+
+        // --- Dispatch Code ---
+        let dispatch = '';
+        let dispatchNote = '';
+
+        if (seg === 'PCE') {
+            dispatch = 'ME';
+            dispatchNote = 'PCE dispatch';
+        } else if (isGLLBundle) {
+            dispatch = 'ME';
+            dispatchNote = 'GLL Bundle dispatch';
+        } else if (isVerdict && vsBillingType === 'monthly' && vsManagerApproved) {
+            // Verdict Search monthly uses standard seat-based dispatch
+            // (no specific dispatch override per source data)
+            if (isEnterprise)      { dispatch = 'OE'; dispatchNote = 'Enterprise access'; }
+            else if (seats === 1)  { dispatch = 'ON'; dispatchNote = 'Single seat (Verdict monthly)'; }
+            else                   { dispatch = 'OS'; dispatchNote = seats + ' seats (Verdict monthly)'; }
+        } else if (seg === 'NYLJ') {
+            dispatch = 'PO';
+            dispatchNote = 'NYLJ dispatch';
+        } else if (isLawComPro) {
+            dispatch = 'OL';
+            dispatchNote = 'Law.com Pro dispatch';
+        } else if (isEnterprise) {
+            dispatch = 'OE';
+            dispatchNote = 'Enterprise access';
+        } else if (seats === 1) {
+            dispatch = 'ON';
+            dispatchNote = 'Single seat';
+        } else {
+            dispatch = 'OS';
+            dispatchNote = seats + ' seats';
+        }
+
+        document.getElementById('resultDispatch').textContent = dispatch;
+        document.getElementById('resultDispatchNote').textContent = dispatchNote;
+
+        // --- TCV ---
+        let tcvLabel = '';
+        let tcvNote  = '';
+        const tcvCard = document.getElementById('tcvCard');
+
+        if (isPremiumBundle) {
+            tcvLabel = 'TCV 1';
+            tcvNote  = 'Law.com Premium Bundle — one invoice, no product breakdown';
+        } else if (isGLLBundle) {
+            tcvLabel = 'TCV 2';
+            tcvNote  = 'GLL Bundle';
+        } else if (isIntlBundle) {
+            tcvLabel = 'TCV 3';
+            tcvNote  = 'Law.com International Bundle';
+        }
+
+        if (tcvLabel) {
+            document.getElementById('resultTCV').textContent = tcvLabel;
+            document.getElementById('resultTCVNote').textContent = tcvNote;
+            tcvCard.style.display = 'block';
+        } else {
+            tcvCard.style.display = 'none';
+        }
+
+        // --- PCE / CRM notices ---
+        document.getElementById('crmNotice').classList.toggle('show', isCRM);
+        document.getElementById('pceNotice').classList.toggle('show', seg === 'PCE');
+
+        // Show results
+        const wasHidden = !document.getElementById('results').classList.contains('show');
+        document.getElementById('results').classList.add('show');
+        document.getElementById('finalReminders').classList.add('show');
+        document.getElementById('verifier').classList.add('show');
+        // Render period inputs based on current term selection
+        renderVerifierPeriods();
+
+        // Celebration only when user clicks the button (not on every dropdown change)
+        if (userTriggered) {
+            celebrate();
+            playSound('success');
+            saveToRecent({ manager: managerEmail, seg, term, seats, promo: basePromo, dispatch: document.getElementById('resultDispatch').textContent });
+            renderRecentDeals();
+        }
+
+        if (wasHidden) {
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    // Show/hide Verdict Search panel and approval gate based on selections.
+    function onVerdictToggle() {
+        const enabled = document.getElementById('vsEnabled').checked;
+        const panel   = document.getElementById('vsPanel');
+        panel.style.display = enabled ? 'block' : 'none';
+
+        // If turning Verdict off, clear monthly approval to avoid stale state
+        if (!enabled) {
+            const approvedEl = document.getElementById('vsApproved');
+            if (approvedEl) approvedEl.checked = false;
+            const monthly = document.getElementById('vsBillingMonthly');
+            if (monthly) monthly.checked = false;
+            const annual = document.getElementById('vsBillingAnnual');
+            if (annual) annual.checked = true;
+        }
+
+        // Show approval panel only when monthly is selected
+        const monthly = document.querySelector('input[name="vsBilling"]:checked');
+        const isMonthly = monthly && monthly.value === 'monthly';
+        document.getElementById('vsApprovalPanel').style.display = (enabled && isMonthly) ? 'block' : 'none';
+
+        // If switching from monthly to annual, clear approval checkbox
+        if (!isMonthly) {
+            const approvedEl = document.getElementById('vsApproved');
+            if (approvedEl) approvedEl.checked = false;
+        }
+
+        calculate(false);
+    }
+
+    function copyVal(id, flashId) {
+        const val = document.getElementById(id).textContent;
+        navigator.clipboard.writeText(val).then(() => {
+            const flash = document.getElementById(flashId);
+            const btn = flash.previousElementSibling; // the copy button
+            flash.classList.add('show');
+            if (btn && btn.classList.contains('copy-btn')) {
+                btn.classList.add('success');
+                setTimeout(() => btn.classList.remove('success'), 500);
+            }
+            playSound('copy');
+            setTimeout(() => flash.classList.remove('show'), 2000);
+        });
+    }
+
+    function clearAll() {
+        document.getElementById('repManager').value = '';
+        document.getElementById('crmUpdate').checked = false;
+        document.getElementById('accountSegmentation').value = '';
+        document.getElementById('contractTerm').value = '';
+        document.getElementById('numSeats').value = '';
+        document.getElementById('firmSearch').value = '';
+        document.getElementById('firmBadge').classList.remove('show');
+        document.getElementById('firmDropdown').classList.remove('show');
+        ['implEnterprise','implMidMarket','implLawComPro','implPremiumBundle','implGLLBundle','implIntlBundle']
+            .forEach(id => document.getElementById(id).checked = false);
+        document.querySelectorAll('input[name="pceCurrency"]').forEach(r => r.checked = false);
+        document.getElementById('pceCurrencyPanel').style.display = 'none';
+
+        // Reset Verdict Search state
+        document.getElementById('vsEnabled').checked = false;
+        document.getElementById('vsBillingAnnual').checked = true;
+        document.getElementById('vsBillingMonthly').checked = false;
+        document.getElementById('vsApproved').checked = false;
+        document.getElementById('vsPanel').style.display = 'none';
+        document.getElementById('vsApprovalPanel').style.display = 'none';
+
+        document.getElementById('results').classList.remove('show');
+        document.getElementById('finalReminders').classList.remove('show');
+        document.getElementById('verifier').classList.remove('show');
+        document.getElementById('verifierContract').value = '';
+        document.getElementById('verifierPeriods').innerHTML = '';
+        lastRenderedTerm = null;
+        document.getElementById('verifierResult').classList.remove('show', 'match', 'mismatch');
+    }
+
+    // ============================================================
+    // CELEBRATION: bear backflip + confetti burst
+    // ============================================================
+    function celebrate() {
+        const bear = document.querySelector('.bear');
+        const stage = document.querySelector('.bear-stage');
+        if (!bear || !stage) return;
+
+        bear.classList.remove('celebrating');
+        // force reflow so re-adding restarts the animation
+        void bear.offsetWidth;
+        bear.classList.add('celebrating');
+
+        // Confetti burst
+        const colors = ['#2563eb', '#059669', '#d97706', '#dc2626', '#6d28d9'];
+        // Clear any prior confetti
+        stage.querySelectorAll('.confetti-piece').forEach(c => c.remove());
+        for (let i = 0; i < 14; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.style.background = colors[i % colors.length];
+            piece.style.left = '50%';
+            piece.style.top = '50%';
+            const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.6;
+            const distance = 60 + Math.random() * 40;
+            piece.style.setProperty('--cx', Math.cos(angle) * distance + 'px');
+            piece.style.setProperty('--cy', Math.sin(angle) * distance + 'px');
+            piece.style.setProperty('--cr', (Math.random() * 720 - 360) + 'deg');
+            stage.appendChild(piece);
+            // trigger animation next frame
+            requestAnimationFrame(() => piece.classList.add('go'));
+            // cleanup after animation
+            setTimeout(() => piece.remove(), 1100);
+        }
+    }
+
+    // ============================================================
+    // SOUND: synthesized via Web Audio API (no external files)
+    // Off by default; preference persists in localStorage.
+    // ============================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+        if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+        }
+        return audioCtx;
+    }
+    function playSound(kind) {
+        if (localStorage.getItem('alm_sound') !== 'on') return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (kind === 'copy') {
+            // Soft tap: short high blip
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(900, now);
+            osc.frequency.exponentialRampToValueAtTime(1200, now + 0.04);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.15, now + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.1);
+        } else if (kind === 'success') {
+            // Two-tone "ding" — major third, satisfying without being loud
+            const notes = [{ f: 880, t: 0 }, { f: 1318.5, t: 0.08 }];
+            for (const n of notes) {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(n.f, now + n.t);
+                gain.gain.setValueAtTime(0.001, now + n.t);
+                gain.gain.exponentialRampToValueAtTime(0.18, now + n.t + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + 0.35);
+                osc.connect(gain).connect(ctx.destination);
+                osc.start(now + n.t); osc.stop(now + n.t + 0.4);
+            }
+        }
+    }
+    function toggleSound() {
+        const isOn = localStorage.getItem('alm_sound') === 'on';
+        localStorage.setItem('alm_sound', isOn ? 'off' : 'on');
+        updateSoundIcon();
+        if (!isOn) {
+            // First time turning on — resume audio context (browsers require user gesture)
+            const ctx = getAudioCtx();
+            if (ctx && ctx.state === 'suspended') ctx.resume();
+            playSound('copy');
+        }
+    }
+    function updateSoundIcon() {
+        const isOn = localStorage.getItem('alm_sound') === 'on';
+        document.getElementById('soundIconOn').style.display  = isOn ? 'block' : 'none';
+        document.getElementById('soundIconOff').style.display = isOn ? 'none'  : 'block';
+    }
+
+    // ============================================================
+    // RECENT DEALS: last 5 lookups, persists in localStorage
+    // ============================================================
+    const RECENT_KEY = 'alm_recent_deals';
+    const RECENT_MAX = 5;
+    function getRecent() {
+        try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); }
+        catch { return []; }
+    }
+    function saveToRecent(deal) {
+        if (!deal.promo || deal.promo === 'N/A' || deal.promo === 'Select Manager') return;
+        const list = getRecent();
+        // Dedupe: remove any prior entry with same key signature
+        const key = `${deal.manager}|${deal.seg}|${deal.term}|${deal.promo}`;
+        const filtered = list.filter(d => `${d.manager}|${d.seg}|${d.term}|${d.promo}` !== key);
+        filtered.unshift({ ...deal, ts: Date.now() });
+        localStorage.setItem(RECENT_KEY, JSON.stringify(filtered.slice(0, RECENT_MAX)));
+    }
+    function renderRecentDeals() {
+        const list = getRecent();
+        const container = document.getElementById('recentDeals');
+        const listEl = document.getElementById('recentDealsList');
+        if (list.length === 0) {
+            container.classList.remove('show');
+            return;
+        }
+        container.classList.add('show');
+        listEl.innerHTML = list.map((d, i) =>
+            `<button class="recent-chip" onclick="loadRecent(${i})" title="Reload this lookup">
+                <span>${escapeHtml(d.promo)}</span>
+                <span class="recent-chip-meta">${escapeHtml(d.seg)} · ${escapeHtml(d.term)}</span>
+            </button>`
+        ).join('');
+    }
+    function loadRecent(index) {
+        const list = getRecent();
+        const d = list[index];
+        if (!d) return;
+        document.getElementById('repManager').value = d.manager || '';
+        document.getElementById('accountSegmentation').value = d.seg || '';
+        document.getElementById('contractTerm').value = d.term || '';
+        document.getElementById('numSeats').value = d.seats || '';
+        // Re-show PCE panel if needed
+        document.getElementById('pceCurrencyPanel').style.display = (d.seg === 'PCE') ? 'block' : 'none';
+        calculate(false);
+    }
+    function clearRecentDeals() {
+        localStorage.removeItem(RECENT_KEY);
+        document.getElementById('recentDeals').classList.remove('show');
+    }
+    function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({
+            '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        }[c]));
+    }
+
+    // ============================================================
+    // SMART MANAGER MEMORY: remember last selected manager
+    // ============================================================
+    const MGR_KEY = 'alm_last_manager';
+    function rememberManager() {
+        const m = document.getElementById('repManager').value;
+        if (m) localStorage.setItem(MGR_KEY, m);
+    }
+    function restoreManager() {
+        const last = localStorage.getItem(MGR_KEY);
+        if (last) {
+            const sel = document.getElementById('repManager');
+            if (Array.from(sel.options).some(o => o.value === last)) {
+                sel.value = last;
+            }
+        }
+    }
+
+    // ============================================================
+    // CONTRACT TOTAL VERIFIER
+    // Renders period-by-period input fields matching the selected term:
+    //   - Annual term  -> N yearly fields  (1-5)
+    //   - Quarterly    -> N x 4 quarterly fields
+    //   - Semi-annual  -> N x 2 semi-annual fields
+    //   - "Less than 1 year" variants -> 1 single field (one period)
+    // Sums the periods, compares to the rep's Salesforce Total.
+    // ============================================================
+
+    // For each term: { years: <count for naming/grouping>, periodsPerYear: <split>, periodLabel: <singular>, totalPeriods: <override-optional> }
+    const TERM_PERIOD_INFO = {
+        'less1':   { years: 1, periodsPerYear: 1, periodLabel: 'Year', totalPeriods: 1, isPartial: true },
+        '1year':   { years: 1, periodsPerYear: 1, periodLabel: 'Year' },
+        '2year':   { years: 2, periodsPerYear: 1, periodLabel: 'Year' },
+        '3year':   { years: 3, periodsPerYear: 1, periodLabel: 'Year' },
+        '4year':   { years: 4, periodsPerYear: 1, periodLabel: 'Year' },
+        '5year':   { years: 5, periodsPerYear: 1, periodLabel: 'Year' },
+
+        'less1q':  { years: 1, periodsPerYear: 4, periodLabel: 'Quarter', totalPeriods: 1, isPartial: true },
+        '1q':      { years: 1, periodsPerYear: 4, periodLabel: 'Quarter' },
+        '2q':      { years: 2, periodsPerYear: 4, periodLabel: 'Quarter' },
+        '3q':      { years: 3, periodsPerYear: 4, periodLabel: 'Quarter' },
+        '4q':      { years: 4, periodsPerYear: 4, periodLabel: 'Quarter' },
+        '5q':      { years: 5, periodsPerYear: 4, periodLabel: 'Quarter' },
+
+        'less1sa': { years: 1, periodsPerYear: 2, periodLabel: 'Half', totalPeriods: 1, isPartial: true },
+        '1sa':     { years: 1, periodsPerYear: 2, periodLabel: 'Half' },
+        '2sa':     { years: 2, periodsPerYear: 2, periodLabel: 'Half' },
+        '3sa':     { years: 3, periodsPerYear: 2, periodLabel: 'Half' },
+        '4sa':     { years: 4, periodsPerYear: 2, periodLabel: 'Half' },
+        '5sa':     { years: 5, periodsPerYear: 2, periodLabel: 'Half' }
+    };
+
+    function parseMoney(s) {
+        if (!s) return NaN;
+        const cleaned = String(s).replace(/[$,\s]/g, '');
+        const n = parseFloat(cleaned);
+        return isNaN(n) ? NaN : n;
+    }
+    function formatMoney(n) {
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Build an array of period field descriptors for a given term.
+    // For multi-year non-annual terms (e.g., 3-year quarterly), labels are
+    // "Y1 Q1, Y1 Q2, Y1 Q3, Y1 Q4, Y2 Q1, ...". For single-year quarterly,
+    // just "Q1, Q2, Q3, Q4". For annual terms, "Year 1, Year 2, ...".
+    function buildPeriodDescriptors(term) {
+        const info = TERM_PERIOD_INFO[term];
+        if (!info) return [];
+
+        const descriptors = [];
+        const totalPeriods = info.totalPeriods || (info.years * info.periodsPerYear);
+
+        if (info.periodsPerYear === 1) {
+            // Annual: "Year 1", "Year 2", ...
+            for (let y = 1; y <= info.years; y++) {
+                descriptors.push({ id: 'p' + y, label: info.isPartial ? 'Amount' : ('Year ' + y) });
+            }
+        } else {
+            // Quarterly or semi-annual
+            const periodPrefix = info.periodLabel === 'Quarter' ? 'Q' : 'H';
+            if (info.isPartial) {
+                descriptors.push({ id: 'p1', label: 'Amount' });
+            } else if (info.years === 1) {
+                // "Q1", "Q2", "Q3", "Q4"  (or H1, H2)
+                for (let p = 1; p <= info.periodsPerYear; p++) {
+                    descriptors.push({ id: 'p' + p, label: periodPrefix + p });
+                }
+            } else {
+                // "Y1 Q1", "Y1 Q2", ..., "Y2 Q1", ...
+                for (let y = 1; y <= info.years; y++) {
+                    for (let p = 1; p <= info.periodsPerYear; p++) {
+                        descriptors.push({ id: 'p_' + y + '_' + p, label: 'Y' + y + ' ' + periodPrefix + p });
+                    }
+                }
+            }
+        }
+        return descriptors;
+    }
+
+    let lastRenderedTerm = null;
+
+    function renderVerifierPeriods() {
+        const term = document.getElementById('contractTerm').value;
+        const container = document.getElementById('verifierPeriods');
+        const subtitle = document.getElementById('verifierSubtitle');
+
+        if (!container) return;
+
+        if (!term) {
+            container.innerHTML = '<div class="verifier-empty" style="padding:14px;text-align:center;color:var(--gray-500);font-size:12px;font-style:italic;">Select a contract term above to enter period amounts.</div>';
+            lastRenderedTerm = null;
+            return;
+        }
+
+        // If term hasn't changed, leave the existing inputs (preserve typed values)
+        if (term === lastRenderedTerm) return;
+        lastRenderedTerm = term;
+
+        const descriptors = buildPeriodDescriptors(term);
+        const info = TERM_PERIOD_INFO[term];
+
+        // Update subtitle hint
+        if (info) {
+            const periodWord = info.periodLabel === 'Half' ? 'Semi-Annual'
+                              : info.periodLabel === 'Quarter' ? 'Quarterly'
+                              : 'Annual';
+            subtitle.textContent = 'Enter ' + periodWord.toLowerCase() + ' amounts as listed on the order form. Tool will sum them and verify against the Salesforce total.';
+        }
+
+        // Build the period inputs grid
+        let html = '<label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;color:var(--gray-600);margin-bottom:6px;display:block;">Period Amounts</label>';
+        html += '<div class="verifier-years">';
+        for (const d of descriptors) {
+            html += '<div class="verifier-year-field">' +
+                        '<span class="verifier-year-label">' + d.label + '</span>' +
+                        '<div class="verifier-year-input-wrap">' +
+                            '<input type="text" inputmode="decimal" placeholder="0.00" data-period-id="' + d.id + '" oninput="runVerifier()">' +
+                        '</div>' +
+                    '</div>';
+        }
+        html += '</div>';
+        // Running total
+        html += '<div class="verifier-running-total" id="verifierRunningTotal">Sum of periods entered:<span class="total-value" id="verifierSumDisplay">$0.00</span></div>';
+        container.innerHTML = html;
+    }
+
+    function getPeriodValues() {
+        const inputs = document.querySelectorAll('#verifierPeriods input[data-period-id]');
+        const values = [];
+        let anyFilled = false;
+        inputs.forEach(inp => {
+            const v = parseMoney(inp.value);
+            if (!isNaN(v)) { values.push(v); anyFilled = true; }
+            else values.push(0);
+        });
+        return { values, anyFilled, count: inputs.length };
+    }
+
+    function runVerifier() {
+        const term = document.getElementById('contractTerm').value;
+        const resultEl = document.getElementById('verifierResult');
+        const runningTotalEl = document.getElementById('verifierRunningTotal');
+        const sumDisplayEl = document.getElementById('verifierSumDisplay');
+
+        // Re-render period fields if the term changed
+        renderVerifierPeriods();
+
+        const contract = parseMoney(document.getElementById('verifierContract').value);
+        const { values, anyFilled, count } = getPeriodValues();
+        const sum = values.reduce((a, b) => a + b, 0);
+
+        // Show/update running total once the rep has started typing
+        if (runningTotalEl && sumDisplayEl) {
+            if (anyFilled) {
+                runningTotalEl.classList.add('show');
+                sumDisplayEl.textContent = formatMoney(sum);
+            } else {
+                runningTotalEl.classList.remove('show');
+            }
+        }
+
+        // Need a term, at least one filled period, and a contract total to compare
+        if (!term || !anyFilled || isNaN(contract)) {
+            resultEl.classList.remove('show', 'match', 'mismatch');
+            return;
+        }
+
+        const diff = contract - sum;
+        const matches = Math.abs(diff) < 0.01;
+
+        // Build a math summary string
+        const filledCount = values.filter(v => v > 0).length;
+        const mathSummary = (filledCount === count)
+            ? 'Sum of ' + count + ' periods: ' + formatMoney(sum)
+            : 'Sum of entered periods (' + filledCount + ' of ' + count + '): ' + formatMoney(sum);
+
+        if (matches) {
+            resultEl.className = 'verifier-result show match';
+            resultEl.innerHTML =
+                '<div class="verifier-result-icon">&#10003;</div>' +
+                '<div class="verifier-result-content">' +
+                    '<div class="verifier-result-headline">Math checks out</div>' +
+                    '<div class="verifier-result-detail">' + mathSummary + ' = Salesforce total ' + formatMoney(contract) + '</div>' +
+                '</div>';
+        } else {
+            const direction = diff > 0 ? 'over' : 'under';
+            resultEl.className = 'verifier-result show mismatch';
+            resultEl.innerHTML =
+                '<div class="verifier-result-icon">&#10007;</div>' +
+                '<div class="verifier-result-content">' +
+                    '<div class="verifier-result-headline">Mismatch &mdash; Salesforce total is ' + direction + ' by ' + formatMoney(Math.abs(diff)) + '</div>' +
+                    '<div class="verifier-result-detail">' + mathSummary + ' &middot; Salesforce: ' + formatMoney(contract) + '</div>' +
+                '</div>';
+        }
+    }
+
+    // ============================================================
+    // VALIDATION SHIMMER: shake invalid fields red
+    // ============================================================
+    function shakeIfEmpty(ids) {
+        let anyEmpty = false;
+        ids.forEach(id => {
+            const el = document.getElementById(id);
+            const val = el.value;
+            if (!val || (id === 'numSeats' && parseInt(val) < 1)) {
+                el.classList.remove('invalid-shake');
+                void el.offsetWidth;
+                el.classList.add('invalid-shake');
+                setTimeout(() => el.classList.remove('invalid-shake'), 500);
+                anyEmpty = true;
+            }
+        });
+        return !anyEmpty;
+    }
+
+    // ============================================================
+    // KEYBOARD SHORTCUTS:  Enter = generate · Esc = clear · C = copy promo
+    // ============================================================
+    document.addEventListener('keydown', (e) => {
+        // Don't hijack typing in inputs (except Enter on selects/numbers)
+        const tag = (e.target.tagName || '').toLowerCase();
+        const isInput = tag === 'input' || tag === 'select' || tag === 'textarea';
+
+        if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+            // If they're in any form field, treat Enter as submit
+            if (isInput) {
+                e.preventDefault();
+                if (!shakeIfEmpty(['repManager', 'accountSegmentation', 'contractTerm', 'numSeats'])) return;
+                calculate(true);
+            }
+        } else if (e.key === 'Escape') {
+            clearAll();
+        } else if ((e.key === 'c' || e.key === 'C') && !isInput && document.getElementById('results').classList.contains('show')) {
+            // Quick-copy promo when results are visible and not typing
+            copyVal('resultPromo', 'copiedPromo');
+        }
+    });
+
+    // ============================================================
+    // INIT: restore preferences on page load
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        updateSoundIcon();
+        restoreManager();
+        renderRecentDeals();
+
+        // Save rep selection whenever it changes
+        document.getElementById('repManager').addEventListener('change', rememberManager);
+    });
+</script>
+</body>
+</html>
